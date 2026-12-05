@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F0E5">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="四级阅读同义替换 100 组，支持可自定天数的每日打卡、双向翻译和错题复习。">
+  <title>四级阅读词汇打卡</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f5f0e5;
+  --card: #fffdf8;
+  --ink: #242424;
+  --muted: #6c6055;
+  --red: #a03c30;
+  --red-deep: #802c23;
+  --red-light: #f7e9e2;
+  --line: #e4d9cb;
+  --line-strong: #d8c5b5;
+  --sand: #f7f1e6;
+  --green: #245d3d;
+  --green-line: #8eb599;
+  --green-bg: #e9f4eb;
+  --wrong: #a02f2e;
+  --wrong-bg: #fbebe7;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font: 16px/1.55 var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body { margin: 0; min-width: 280px; }
+body.has-dialog { overflow: hidden; }
+button, input { font: inherit; }
+button { cursor: pointer; color: inherit; }
+button:disabled { cursor: default; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: var(--red-deep); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.frame { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.masthead {
+  background: #faf6ed;
+  border-top: 4px solid var(--red);
+  border-bottom: 1px solid var(--line);
+}
+.masthead-inner {
+  min-height: 71px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+.brand {
+  display: inline-flex;
+  gap: 11px;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.brand strong { display: block; font-size: 16px; font-weight: 750; letter-spacing: .035em; }
+.brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-content: center;
+  grid-template-columns: 10px 10px;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--red);
+}
+.brand-mark i {
+  position: relative;
+  height: 15px;
+  border: 1px solid #fff5ec;
+  border-radius: 2px 4px 1px 2px;
+  transform: skewY(9deg);
+}
+.brand-mark i + i { border-radius: 4px 2px 2px 1px; transform: skewY(-9deg); }
+.brand-mark i::before, .brand-mark i::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 1px;
+  top: 4px;
+  background: #fff5ec;
+}
+.brand-mark i::after { top: 7px; }
+.tabs { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 40px;
+  padding: 7px 14px;
+  white-space: nowrap;
+}
+.tabs button:hover { color: var(--red-deep); background: var(--red-light); }
+.tabs button[aria-current="page"] {
+  background: var(--red-light);
+  color: var(--red-deep);
+  border-color: #eed8cd;
+}
+.nav-badge {
+  min-width: 19px;
+  font-size: 10px;
+  line-height: 19px;
+  padding-inline: 4px;
+  border-radius: 30px;
+  background: var(--red);
+  color: white;
+  text-align: center;
+}
+.profile-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 245px;
+  min-height: 39px;
+  padding: 5px 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.profile-button strong { color: var(--red-deep); overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.profile-button:hover { border-color: var(--line-strong); background: var(--red-light); }
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(350px, 420px);
+  gap: 36px;
+  padding: 35px 0 29px;
+  margin-bottom: 24px;
+  align-items: center;
+  border-bottom: 1px solid var(--line-strong);
+}
+.intro-title h1 {
+  font: 800 clamp(30px, 4vw, 48px)/1.23 var(--serif);
+  letter-spacing: -.045em;
+}
+.intro-title p { margin-top: 11px; color: var(--muted); font-size: 14px; }
+.progress-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-self: stretch;
+  min-width: 0;
+  background: #fcf8ef;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.metric { padding: 13px 17px 14px; min-width: 0; }
+.metric + .metric { border-left: 1px solid var(--line); }
+.metric-title { color: var(--muted); font-size: 12px; letter-spacing: .05em; font-weight: 650; }
+.metric-value { margin: 2px 0 9px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.metric-value strong { color: var(--ink); font: 700 26px/1.05 var(--serif); font-variant-numeric: lining-nums; }
+.metric-value .metric-limit { padding-left: 5px; }
+.progress-track {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ecdfd0;
+}
+.progress-fill { display: block; height: 100%; background: var(--red); border-radius: inherit; }
+.metric + .metric .progress-fill { background: #795849; }
+
+.study-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 322px); gap: 22px; align-items: start; }
+.panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+  box-shadow: 0 6px 24px #684e3409;
+}
+.study-panel, .wide-panel { border-top: 3px solid var(--red); padding: 24px 28px 27px; }
+.panel-header, .plan-header, .direction-row, .question-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.panel-header { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.panel-header h2, .plan-header h2 { font-size: 17px; font-weight: 750; letter-spacing: .02em; }
+.day-badge, .quiet-tag {
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+.day-badge:hover, .quiet-button:hover { border-color: var(--line-strong); color: var(--red-deep); }
+.topic-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 160px;
+  margin-top: 21px;
+  padding: 21px 22px;
+  display: flex;
+  align-items: center;
+  background: #f6eae0;
+  border: 1px solid #ead5c7;
+  border-radius: 9px;
+}
+.topic-content { position: relative; z-index: 1; max-width: calc(100% - 108px); }
+.topic-index {
+  color: var(--red-deep);
+  font-weight: 750;
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+.topic-banner h3 {
+  margin-top: 6px;
+  font: 750 clamp(23px, 2.7vw, 32px)/1.28 var(--serif);
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+.topic-banner .topic-range { color: var(--muted); margin-top: 10px; font-size: 13px; }
+.paper-art {
+  position: absolute;
+  z-index: 0;
+  inset: auto 30px 28px auto;
+  width: 106px;
+  height: 105px;
+  pointer-events: none;
+}
+.paper-art::before, .paper-art::after {
+  content: "";
+  position: absolute;
+  border-radius: 4px;
+  width: 66px;
+  height: 88px;
+  border: 1px solid #bb7d6990;
+}
+.paper-art::before { right: 14px; bottom: 1px; transform: rotate(17deg); background: #f1dbd0; }
+.paper-art::after {
+  right: 31px;
+  bottom: 8px;
+  transform: rotate(-9deg);
+  background:
+    linear-gradient(#bc7c67, #bc7c67) 12px 17px / 15px 2px no-repeat,
+    linear-gradient(#d2a28d, #d2a28d) 12px 33px / 37px 1px no-repeat,
+    linear-gradient(#d2a28d, #d2a28d) 12px 42px / 39px 1px no-repeat,
+    linear-gradient(#d2a28d, #d2a28d) 12px 51px / 33px 1px no-repeat,
+    linear-gradient(#d2a28d, #d2a28d) 12px 60px / 39px 1px no-repeat,
+    #fbf2e8;
+  box-shadow: 2px 4px 8px #7045361f;
+}
+.ready-actions { margin-top: 22px; display: grid; gap: 17px; }
+.direction-label { color: var(--muted); font-size: 14px; font-weight: 650; }
+.direction-control {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: #f3ebe0;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  flex: 0 0 auto;
+}
+.direction-control button {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  white-space: nowrap;
+  padding: 4px 15px;
+  min-height: 33px;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 14px;
+}
+.direction-control button:hover { color: var(--red-deep); }
+.direction-control button[aria-pressed="true"] {
+  background: var(--card);
+  border-color: #e7d5c6;
+  color: var(--red-deep);
+  box-shadow: 0 1px 3px #6545360e;
+}
+.primary, .secondary, .quiet-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 43px;
+  padding: 8px 15px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 14px;
+}
+.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.primary:hover { background: var(--red-deep); border-color: var(--red-deep); }
+.primary:active, .secondary:active { transform: translateY(1px); }
+.secondary, .quiet-button { background: var(--card); color: var(--red-deep); border-color: var(--line-strong); }
+.secondary:hover, .quiet-button:hover { background: var(--red-light); border-color: #b77e70; }
+.secondary:disabled { color: #7e6f61; background: #f7f1e7; border-color: var(--line); }
+.start-button { justify-self: start; min-width: 194px; min-height: 48px; }
+
+.plan-panel { padding: 21px 20px; scroll-margin-top: 16px; }
+.plan-header { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.plan-header .plan-count { color: var(--muted); font-size: 12px; }
+.plan-label { display: block; font-weight: 650; font-size: 14px; margin-bottom: 7px; }
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: #fdfaf3;
+}
+.input-wrap:focus-within { border-color: var(--red); }
+.input-wrap input {
+  appearance: textfield;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 41px;
+  padding: 5px 0 5px 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.input-wrap input:focus-visible { outline-offset: 0; border-radius: 6px 0 0 6px; }
+.input-wrap input::-webkit-inner-spin-button, .input-wrap input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.input-wrap span { flex: none; color: var(--muted); font-size: 13px; }
+.presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
+.presets button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px 6px;
+  min-height: 34px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.presets button:hover, .presets button[aria-pressed="true"] {
+  background: var(--red-light);
+  border-color: #e8cbbd;
+  color: var(--red-deep);
+}
+.allocation-copy { margin: 13px 0 12px; min-height: 20px; color: var(--red-deep); font-size: 13px; font-weight: 650; }
+.plan-save { width: 100%; min-height: 39px; }
+.plan-schedule { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+.plan-schedule summary { min-height: 27px; font-size: 13px; font-weight: 650; color: var(--muted); cursor: pointer; }
+.schedule-list { margin: 6px 0 0; padding: 0; max-height: 225px; overflow: auto; }
+.schedule-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 7px;
+  padding: 6px 4px;
+  border-bottom: 1px solid #f0e8db;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.schedule-row:last-child { border-bottom: 0; }
+.schedule-row strong { color: var(--ink); }
+.storage-warning {
+  margin-bottom: 16px;
+  padding: 10px 13px;
+  border: 1px solid #e6c2b5;
+  border-radius: 8px;
+  color: var(--red-deep);
+  background: var(--red-light);
+}
+.noscript { padding: 16px; }
+
+.exercise-tools { margin-top: 14px; }
+.question-meta { margin-top: 12px; color: var(--muted); font-size: 12px; }
+.question-meta strong, .word-index { color: var(--red-deep); font-weight: 750; }
+.question-word {
+  font: 750 clamp(33px, 5vw, 56px)/1.12 var(--serif);
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+  letter-spacing: -.033em;
+}
+.question-word.chinese { font-size: clamp(28px, 4vw, 45px); letter-spacing: -.045em; }
+.question-instruction { color: var(--muted); margin-top: 8px; font-size: 14px; }
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 16px;
+}
+.option {
+  min-width: 0;
+  min-height: 55px;
+  display: grid;
+  grid-template-columns: 26px 1fr 15px;
+  gap: 9px;
+  align-items: center;
+  text-align: left;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: #fefbf4;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  transition: background-color 170ms ease, border-color 170ms ease;
+}
+.option:not(:disabled):hover { border-color: #bd8b77; background: #f9eee4; }
+.option-letter {
+  display: grid;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  background: #f3e9dd;
+  color: var(--muted);
+  border-radius: 5px;
+  font: 650 12px/1 var(--sans);
+}
+.option-text { font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.option-text[lang="en"] { font: 700 18px/1.2 var(--serif); }
+.option-indicator { font-weight: 800; }
+.option.is-right { border-color: var(--green-line); color: var(--green); background: var(--green-bg); }
+.option.is-right .option-letter { color: #fff; background: var(--green); }
+.option.is-picked.is-right { animation: correct-pulse 390ms ease-out; }
+.option.is-wrong { border-color: #d89d94; color: var(--wrong); background: var(--wrong-bg); }
+.option.is-wrong .option-letter { color: #fff; background: var(--wrong); }
+.option.is-picked.is-wrong { animation: wrong-shake 330ms ease-out; }
+.option:disabled:not(.is-right, .is-wrong) { color: #6e6257; }
+@keyframes correct-pulse {
+  35% { transform: scale(1.018); box-shadow: 0 0 0 3px #33754426; }
+  100% { transform: scale(1); box-shadow: none; }
+}
+@keyframes wrong-shake {
+  25%, 75% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+.feedback {
+  min-height: 30px;
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.feedback-message { font-size: 14px; font-weight: 750; }
+.feedback-message.correct { color: var(--green); }
+.feedback-message.incorrect { color: var(--wrong); }
+.text-button {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--red-deep);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.review-back { margin-top: 12px; }
+
+.complete { padding: 28px 4px 11px; }
+.success-stamp {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-content: center;
+  color: var(--green);
+  background: var(--green-bg);
+  border: 1px solid #bdd6c1;
+  border-radius: 50%;
+  font-size: 26px;
+  font-weight: 750;
+}
+.complete h3 { margin-top: 13px; font: 750 32px/1.22 var(--serif); }
+.complete p { margin-top: 9px; color: var(--muted); font-size: 14px; }
+.complete .secondary, .complete .primary { margin-top: 18px; }
+.complete .completion-details { font-size: 13px; }
+
+.wide-panel { width: 100%; }
+.wide-panel .panel-header h2 { font-size: 20px; }
+.mistake-summary {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 0;
+}
+.mistake-summary p { color: var(--muted); font-size: 14px; }
+.mistake-summary strong { color: var(--ink); }
+.mistake-list { list-style: none; margin: 0; padding: 0; }
+.mistake-row {
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr) auto auto;
+  gap: 13px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.mistake-main strong { display: block; font: 700 21px/1.18 var(--serif); overflow-wrap: anywhere; }
+.mistake-main p { color: var(--muted); font-size: 13px; margin-top: 3px; }
+.mistake-status { display: flex; gap: 8px; align-items: center; }
+.status-tag { border-radius: 4px; background: var(--red-light); color: var(--red-deep); padding: 3px 7px; font-size: 12px; white-space: nowrap; }
+.status-tag.mastered { color: var(--green); background: var(--green-bg); }
+.mistake-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.mistake-row .quiet-button { font-size: 12px; min-height: 35px; padding: 4px 10px; }
+.empty { max-width: 550px; padding: 28px 0 10px; }
+.empty h3 { font: 750 27px/1.25 var(--serif); }
+.empty p { margin-top: 7px; color: var(--muted); font-size: 14px; }
+.empty button { margin-top: 17px; }
+
+.theme-list { display: grid; gap: 9px; margin-top: 16px; }
+.theme {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card);
+}
+.theme summary {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto auto;
+  gap: 9px;
+  align-items: center;
+  padding: 11px 13px;
+  min-height: 48px;
+  background: #faf4ea;
+  cursor: pointer;
+  list-style: none;
+}
+.theme summary::-webkit-details-marker { display: none; }
+.theme summary:focus-visible { outline-offset: -3px; }
+.theme summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg) translateY(-2px);
+  border-bottom: 1px solid var(--muted);
+  border-right: 1px solid var(--muted);
+  margin-inline: 4px;
+}
+.theme[open] summary::after { transform: rotate(225deg) translateY(-1px); }
+.theme-number { color: var(--red-deep); font: 700 18px/1 var(--serif); }
+.theme-name { font-weight: 750; }
+.theme-progress { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.theme-note { margin: 10px 13px; color: var(--muted); font-size: 13px; }
+.word-grid {
+  display: grid;
+  grid-template-columns: 34px minmax(140px, 1fr) minmax(170px, 1.4fr) minmax(110px, .9fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 10px 13px;
+  border: 0;
+  border-top: 1px solid #eee5da;
+  background: var(--card);
+}
+.word-row:hover { background: #fbf3e7; }
+.word-row:focus-visible { outline-offset: -3px; }
+.word-table-head { color: var(--muted); font-size: 12px; line-height: 1.2; background: #fcf7ee; }
+.word-index { font-variant-numeric: tabular-nums; font-size: 12px; }
+.word-row .word-en { font: 700 18px/1.2 var(--serif); overflow-wrap: anywhere; }
+.word-syn { color: var(--red-deep); font-size: 13px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+.word-zh { color: var(--ink); font-size: 13px; }
+.library-footnote { margin-top: 14px; color: var(--muted); font-size: 12px; }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--muted);
+  padding: 14px 0 18px;
+  margin-top: 26px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 12px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.footer a { font-weight: 700; text-underline-offset: 3px; }
+.sr-only {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  position: absolute;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+#lesson, #profiles {
+  width: min(680px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--red);
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 14px 80px #41291d45;
+  overflow: hidden;
+}
+#lesson[open], #profiles[open] { display: flex; flex-direction: column; animation: card-in 210ms ease-out; }
+#lesson::backdrop, #profiles::backdrop { background: #3a2c23a3; }
+@keyframes card-in { from { opacity: .4; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+.lesson-head, .lesson-foot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 10px 22px;
+}
+.lesson-head { border-bottom: 1px solid var(--line); }
+.lesson-titlebar { color: var(--muted); font-size: 13px; font-weight: 650; }
+.lesson-head .feedback-message { margin-right: auto; }
+.close-button {
+  border: 1px solid var(--line);
+  background: #faf4eb;
+  color: var(--muted);
+  font-size: 21px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  padding: 0 0 3px;
+}
+.close-button:hover { color: var(--red-deep); background: var(--red-light); }
+.lesson-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 15px 22px 17px; }
+.lesson-meta { color: var(--red-deep); font-weight: 700; font-size: 12px; }
+.lesson-original { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; }
+.lesson-original h2 { font: 750 clamp(29px, 5vw, 43px)/1.13 var(--serif); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.lesson-original h2:focus, #profiles-title:focus, .question-word:focus, .complete h3:focus, .panel-header h2:focus { outline: 0; }
+.pos-tag { color: var(--red-deep); background: var(--red-light); font-size: 12px; border-radius: 4px; padding: 3px 7px; font-weight: 650; }
+.lesson-meaning { margin-top: 4px; font-size: 20px; font-weight: 750; line-height: 1.3; }
+.mapping {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  background: #faf3e9;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: 5px;
+}
+.mapping dt, .lesson-block h3 { color: var(--muted); font-size: 12px; font-weight: 750; }
+.mapping dd { margin: 3px 0 0; }
+.synonym-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 3px 0;
+  margin: 0;
+  padding: 0;
+  color: var(--red-deep);
+  font: 700 17px/1.4 var(--serif);
+}
+.synonym-list li + li::before { content: "·"; margin: 0 9px; color: #a77a64; }
+.lesson-block { margin-top: 12px; }
+.lesson-block .lesson-context { margin-top: 3px; color: var(--ink); font-size: 14px; }
+.example-en { margin-top: 4px; font: 400 19px/1.35 var(--serif); overflow-wrap: anywhere; }
+.example-zh { margin-top: 3px; color: var(--muted); font-size: 14px; }
+.example-en mark { color: var(--red-deep); background: #f7e6db; font-weight: 700; padding-inline: 2px; }
+.handout-note { margin-top: 11px; color: var(--muted); font-size: 12px; }
+.handout-note summary { cursor: pointer; min-height: 22px; }
+.handout-note p { padding-bottom: 2px; }
+.lesson-foot { border-top: 1px solid var(--line); padding-top: 10px; padding-bottom: 10px; background: #fbf6ed; }
+.lesson-foot p { color: var(--muted); font-size: 12px; }
+.lesson-foot .primary { min-width: 128px; }
+
+#profiles { width: min(490px, calc(100% - 32px)); }
+#profiles-title { font-size: 19px; }
+.profile-dialog-body { padding: 17px 22px 21px; min-height: 0; overflow: auto; }
+.profile-help { color: var(--muted); font-size: 14px; }
+.profile-list { display: grid; gap: 6px; margin-top: 13px; }
+.profile-entry {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fcf7ee;
+}
+.profile-entry:hover, .profile-entry[aria-current="true"] { background: var(--red-light); border-color: #e8cbbd; }
+.profile-entry strong { overflow-wrap: anywhere; }
+.profile-entry span { font-size: 12px; color: var(--red-deep); flex: 0 0 auto; }
+.profile-form { margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--line); }
+.profile-form label { display: block; color: var(--ink); font-size: 14px; font-weight: 650; margin-bottom: 7px; }
+.profile-form-controls { display: flex; gap: 8px; }
+.profile-form-controls input {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  background: #fdfaf3;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+.profile-form-controls button { flex: 0 0 auto; }
+.profile-error { color: var(--wrong); font-size: 13px; margin-top: 7px; }
+
+@media (max-width: 900px) {
+  .frame { width: calc(100% - 40px); }
+  .intro { gap: 19px; grid-template-columns: 1fr minmax(285px, 40%); }
+  .study-layout { grid-template-columns: minmax(0, 1fr) 261px; gap: 15px; }
+  .study-panel, .wide-panel { padding-inline: 19px; }
+  .plan-panel { padding-inline: 15px; }
+  .option { gap: 6px; padding-inline: 8px; }
+}
+@media (max-width: 710px) {
+  .frame { width: calc(100% - 32px); }
+  .masthead-inner { min-height: 62px; gap: 7px; }
+  .brand { gap: 7px; }
+  .brand strong { font-size: 14px; letter-spacing: 0; }
+  .brand small { font-size: 12px; letter-spacing: 0; }
+  .brand-mark { width: 31px; height: 31px; border-radius: 6px; }
+  .tabs { gap: 2px; }
+  .tabs button { padding: 5px 7px; font-size: 12px; min-height: 38px; }
+  .nav-badge { min-width: 16px; line-height: 16px; padding-inline: 2px; }
+  .intro { grid-template-columns: 1fr; gap: 15px; padding: 22px 0 17px; margin-bottom: 16px; }
+  .intro-title h1 { font-size: clamp(30px, 6.5vw, 38px); }
+  .intro-title p { margin-top: 6px; font-size: 13px; }
+  .metric { padding: 8px 13px 10px; }
+  .metric-value { margin-bottom: 6px; }
+  .metric-value strong { font-size: 24px; }
+  .progress-summary { border-radius: 9px; }
+  .study-layout { grid-template-columns: 1fr; }
+  .panel { border-radius: 10px; }
+  .study-panel, .wide-panel { padding: 16px 14px 17px; }
+  .panel-header { padding-bottom: 11px; }
+  .panel-header h2, .wide-panel .panel-header h2 { font-size: 16px; }
+  .topic-banner { min-height: 123px; margin-top: 14px; padding: 16px 13px; }
+  .topic-content { max-width: calc(100% - 79px); }
+  .topic-banner h3 { font-size: 23px; }
+  .topic-banner .topic-range { margin-top: 5px; }
+  .paper-art { transform: scale(.7); transform-origin: right bottom; right: 12px; bottom: 15px; }
+  .ready-actions { margin-top: 13px; gap: 12px; }
+  .start-button { width: 100%; min-height: 44px; }
+  .exercise-tools { margin-top: 10px; }
+  .direction-control button { min-height: 34px; padding-inline: 11px; }
+  .question-meta { margin-top: 10px; }
+  .question-word { margin-top: 4px; }
+  .question-instruction { margin-top: 4px; }
+  .answers { grid-template-columns: 1fr; gap: 7px; margin-top: 11px; }
+  .option { min-height: 47px; padding: 6px 9px; gap: 8px; }
+  .feedback { margin-top: 8px; min-height: 28px; }
+  .feedback.has-feedback { position: sticky; bottom: 0; z-index: 1; background: var(--card); }
+  .plan-panel { padding: 16px 14px; }
+  .plan-header { margin-bottom: 11px; padding-bottom: 10px; }
+  .input-wrap input { font-size: 16px; }
+  .complete { padding-top: 19px; }
+  .complete h3 { font-size: 28px; }
+  .footer { margin-top: 19px; font-size: 11px; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+  .mistake-row { grid-template-columns: 24px minmax(0, 1fr) auto; gap: 3px 7px; }
+  .mistake-row .word-index { grid-row: span 2; align-self: start; padding-top: 2px; }
+  .mistake-main { align-self: start; }
+  .mistake-main strong { font-size: 18px; }
+  .mistake-status { grid-column: 2; }
+  .mistake-row .quiet-button { grid-column: 3; grid-row: 1 / span 2; }
+  .mistake-summary { padding-block: 12px; }
+  .theme summary { grid-template-columns: 25px minmax(0, 1fr) auto auto; padding-inline: 9px; gap: 6px; }
+  .theme-name { font-size: 14px; }
+  .theme-note { margin-inline: 9px; }
+  .word-table-head { display: none; }
+  .word-row { grid-template-columns: 25px minmax(0, 1fr); gap: 3px 6px; padding-inline: 9px; }
+  .word-row .word-index { grid-row: 1 / span 3; align-self: start; padding-top: 2px; }
+  .word-row .word-en { grid-column: 2; }
+  .word-row .word-zh { grid-column: 2; grid-row: 2; }
+  .word-row .word-syn { grid-column: 2; grid-row: 3; }
+  #lesson {
+    margin: auto 0 0;
+    width: 100%;
+    max-height: calc(100vh - 14px);
+    max-height: calc(100dvh - 14px);
+    border-radius: 14px 14px 0 0;
+  }
+  .lesson-head, .lesson-foot { padding: 8px 15px; }
+  .lesson-foot { padding-bottom: max(9px, env(safe-area-inset-bottom)); }
+  .lesson-scroll { padding: 12px 15px; }
+  .lesson-foot .primary { min-height: 44px; }
+  .lesson-meaning { font-size: 18px; }
+  .lesson-block { margin-top: 10px; }
+  .example-en { font-size: 18px; }
+  .handout-note { margin-top: 8px; }
+}
+@media (max-width: 520px) {
+  .masthead-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; padding-block: 7px 5px; }
+  .tabs { grid-column: 1 / -1; grid-row: 2; margin-left: 0; gap: 4px; }
+  .tabs button { flex: 1; min-height: 33px; font-size: 13px; }
+  .profile-button { max-width: 178px; min-height: 34px; }
+  .profile-dialog-body { padding: 13px 15px 16px; }
+}
+@media (max-width: 360px) {
+  .frame { width: calc(100% - 22px); }
+  .masthead-inner { gap: 4px; }
+  .tabs button { padding-inline: 5px; }
+  .brand-mark { width: 27px; height: 29px; }
+  .topic-content { max-width: 100%; }
+  .paper-art { opacity: .32; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a href="#top" class="brand" data-action="page" data-page="study" aria-label="四级阅读 · 今日练习">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span><strong>CET-4 阅读</strong><small>同义替换 100 组</small></span>
+      </a>
+      <nav class="tabs" aria-label="主要功能">
+        <button type="button" data-action="page" data-page="study">今日练习</button>
+        <button type="button" data-action="page" data-page="mistakes">错题集<span id="mistake-badge" class="nav-badge" hidden></span></button>
+        <button type="button" data-action="page" data-page="library">词库</button>
+      </nav>
+      <button type="button" id="profile-button" class="profile-button" data-action="open-profiles" aria-haspopup="dialog">
+        <span>学习档案</span><strong id="profile-name"></strong>
+      </button>
+    </div>
+  </header>
+
+  <main class="frame" id="top">
+    <section class="intro" aria-label="当前学习进度">
+      <div class="intro-title">
+        <h1>四级阅读词汇打卡</h1>
+        <p>按讲义的 5 个主题学习 100 组同义替换</p>
+      </div>
+      <div class="progress-summary" id="progress-summary"></div>
+    </section>
+    <p id="storage-warning" class="storage-warning" hidden role="status">浏览器当前无法保存本地记录。关闭页面后，本次进度可能丢失。</p>
+    <div id="workspace"></div>
+    <noscript><p class="panel noscript">请在浏览器中启用 JavaScript 以开始练习。</p></noscript>
+  </main>
+
+  <footer class="frame footer">
+    <span>词库来源 ·《四级阅读常见同义替换 100 组》</span>
+    <div class="footer-links">
+      <span>各档案的学习记录保存在当前浏览器</span>
+      <a id="offline-link" href="./index.html" download="CET4-阅读词汇打卡.html">下载离线版</a>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="lesson" aria-labelledby="lesson-title"></dialog>
+  <dialog id="profiles" aria-labelledby="profiles-title"></dialog>
+
+  <script id="word-data" type="application/json">
+{"themes":[{"id":1,"title":"高频动作与变化","note":"优先掌握：题目经常考查动作、变化方向与影响。"},{"id":2,"title":"原因、结果与逻辑关系","note":"注意方向：A leads to B 与 B results from A 表达同一因果关系。"},{"id":3,"title":"观点、态度与程度","note":"注意程度：may 不等于 must，some 不等于 all。"},{"id":4,"title":"教育、工作与社会话题","note":"优先积累词组，而不只是单个词；注意不同词性的转换。"},{"id":5,"title":"健康、科技、环境与生活","note":"在文章中识别概念替换：同一事物可能使用词组、解释或近义词表达。"}],"words":[{"id":1,"theme":1,"en":"increase","synonyms":"rise; grow","zh":"增加、上升","pos":"动词","context":"表示数量、价格或水平上升，可接宾语，也可直接描述上升。","example":"Bus use has [[increased]] since the city lowered fares.","translation":"自从这座城市降低公交票价后，乘坐公交车的人更多了。","distractors":[2,6,15]},{"id":2,"theme":1,"en":"reduce","synonyms":"decrease; lower","zh":"减少、降低","pos":"动词","context":"强调使数量、成本或程度变小，常接具体的降低对象。","example":"Turning off unused lights can [[reduce]] electricity costs.","translation":"关掉不用的灯可以降低电费。","distractors":[1,6,10]},{"id":3,"theme":1,"en":"decline","synonyms":"fall; drop","zh":"下降、衰退","pos":"动词","context":"常描述销量、数量或经济活动自行下降。","example":"Sales usually [[decline]] after the holiday season.","translation":"节假日过后，销售额通常会下降。","distractors":[1,6,18]},{"id":4,"theme":1,"en":"improve","synonyms":"enhance; make better","zh":"改善、提高","pos":"动词","context":"常指质量、技能或表现变好，也可指使其变好。","example":"Taking notes as you read can [[improve]] your understanding of a text.","translation":"边读边做笔记有助于加深对文章的理解。","distractors":[5,6,11]},{"id":5,"theme":1,"en":"worsen","synonyms":"deteriorate; become worse","zh":"恶化","pos":"动词","context":"形容原有问题或状况进一步变坏，常用于健康、空气质量等话题。","example":"Air quality may [[worsen]] when there is little wind.","translation":"风很小的时候，空气质量可能会恶化。","distractors":[4,7,16]},{"id":6,"theme":1,"en":"maintain","synonyms":"keep; preserve","zh":"维持、保持","pos":"动词","context":"用于让水平、状态或关系持续保持。","example":"Regular exercise can help you [[maintain]] a healthy weight.","translation":"经常锻炼有助于保持健康的体重。","distractors":[1,2,7]},{"id":7,"theme":1,"en":"change","synonyms":"alter; modify","zh":"改变、调整","pos":"动词","context":"用于使规则、计划或其他事物发生改变。","example":"The school [[changed]] its rules after listening to students.","translation":"学校在听取学生意见后修改了规定。","distractors":[6,10,17]},{"id":8,"theme":1,"en":"replace A with B","synonyms":"use B instead of A","zh":"用B替代A","pos":"动词短语","context":"A 是被替换掉的事物，with 后的 B 是用于替代它的新事物。","example":"The school [[replaced paper forms with online forms]] to save time.","translation":"为了节省时间，学校用在线表格替代了纸质表格。","distractors":[11,19,67]},{"id":9,"theme":1,"en":"prevent","synonyms":"stop ... from happening","zh":"阻止、预防","pos":"动词","context":"强调采取行动阻止某事发生，常见结构为 prevent someone from doing something。","example":"A strong password helps [[prevent]] others from using your account.","translation":"强密码有助于防止他人使用你的账号。","distractors":[12,15,21]},{"id":10,"theme":1,"en":"avoid","synonyms":"stay away from; refrain from","zh":"避免","pos":"动词","context":"常接名词或动名词，指避开某事或避免做某事。","example":"Leave early to [[avoid]] heavy traffic.","translation":"早点出发，避开交通拥堵。","distractors":[17,20,79]},{"id":11,"theme":1,"en":"limit","synonyms":"restrict; put a limit on","zh":"限制","pos":"动词","context":"用于给使用时间、规模或数量设上限。","example":"The library [[limits]] each visitor to two hours of computer use.","translation":"图书馆规定每位访客最多使用两小时电脑。","distractors":[12,16,20]},{"id":12,"theme":1,"en":"allow","synonyms":"permit; enable (使能时)","zh":"允许；使能够","pos":"动词","context":"既可表示许可，也可表示某种条件让人能够做某事。","example":"The app [[allows]] students to borrow e-books from home.","translation":"这个应用让学生可以在家借阅电子书。","distractors":[9,16,47]},{"id":13,"theme":1,"en":"encourage","synonyms":"promote; motivate","zh":"鼓励、促进","pos":"动词","context":"常见结构为 encourage sb. to do sth.，也可接促进的活动或行为。","example":"The club [[encourages]] students to read for pleasure.","translation":"俱乐部鼓励学生享受阅读的乐趣。","distractors":[9,16,18]},{"id":14,"theme":1,"en":"support","synonyms":"back; provide assistance to","zh":"支持、援助","pos":"动词","context":"常指提供实际帮助，或为某人、某项计划提供支持。","example":"Local volunteers [[support]] new students during their first week.","translation":"当地志愿者在开学第一周为新生提供帮助。","distractors":[7,17,27]},{"id":15,"theme":1,"en":"provide","synonyms":"offer; supply","zh":"提供","pos":"动词","context":"强调向他人提供资源、服务或机会，常见结构为 provide something to someone。","example":"The college [[provides]] free meals to students in need.","translation":"这所学院为有需要的学生提供免费餐食。","distractors":[16,18,21]},{"id":16,"theme":1,"en":"obtain","synonyms":"get; acquire","zh":"获得","pos":"动词","context":"较正式，常用于取得资料、许可或其他所需物品。","example":"You can [[obtain]] a copy of the report from the library.","translation":"你可以从图书馆获得一份报告副本。","distractors":[15,17,27]},{"id":17,"theme":1,"en":"require","synonyms":"need; call for","zh":"需要、要求","pos":"动词","context":"表示某项工作或行动需要具备的条件。","example":"Most of these jobs [[require]] basic computer skills.","translation":"这些工作大多要求具备基本的计算机操作技能。","distractors":[6,12,18]},{"id":18,"theme":1,"en":"achieve","synonyms":"accomplish; attain","zh":"实现、达成","pos":"动词","context":"常接 goal、aim 或 result，强调努力后达成目标。","example":"The team [[achieved]] its goal of collecting 500 books.","translation":"这个团队实现了募集 500 本书的目标。","distractors":[6,12,16]},{"id":19,"theme":1,"en":"solve a problem","synonyms":"resolve an issue","zh":"解决问题","pos":"动词短语","context":"指找到具体办法处理某个难题，problem 前可随语境换用限定词。","example":"We can [[solve the problem]] by sharing the equipment.","translation":"我们可以通过共用设备来解决这个问题。","distractors":[8,20,67]},{"id":20,"theme":1,"en":"adapt to","synonyms":"adjust to; get used to","zh":"适应","pos":"动词短语","context":"用于适应新的环境、规则或生活方式，to 后可接名词或动名词。","example":"It takes time to [[adapt to]] a new school.","translation":"适应一所新学校需要时间。","distractors":[8,19,79]},{"id":21,"theme":2,"en":"cause","synonyms":"lead to; result in","zh":"导致","pos":"动词","context":"主语是原因，宾语是由此产生的结果。","example":"Poor lighting can [[cause]] eye strain.","translation":"光线不足会导致眼睛疲劳。","distractors":[22,26,30]},{"id":22,"theme":2,"en":"result from","synonyms":"arise from; stem from","zh":"由……引起","pos":"动词短语","context":"主语是结果，from 后接原因。","example":"Some delays [[result from]] bad weather.","translation":"有些延误是由恶劣天气引起的。","distractors":[21,29,47]},{"id":23,"theme":2,"en":"because of","synonyms":"due to; owing to","zh":"由于","pos":"介词短语","context":"后接名词性成分，说明某个结果出现的原因。","example":"The match was canceled [[because of]] heavy rain.","translation":"比赛因大雨取消。","distractors":[31,36,37]},{"id":24,"theme":2,"en":"contribute to","synonyms":"help bring about; play a part in","zh":"促成（非唯一原因）","pos":"动词短语","context":"表示某因素参与促成结果，常出现在多因素解释中。","example":"Lack of sleep can [[contribute to]] poor exam results.","translation":"睡眠不足可能是考试成绩不佳的原因之一。","distractors":[22,27,47]},{"id":25,"theme":2,"en":"affect","synonyms":"influence; have an effect on","zh":"影响","pos":"动词","context":"后接受影响的人或事，具体影响的方向由上下文说明。","example":"Too much noise can [[affect]] the way people work.","translation":"噪声过大会影响人们的工作方式。","distractors":[17,30,44]},{"id":26,"theme":2,"en":"benefit","synonyms":"be beneficial to; help","zh":"使……受益","pos":"动词","context":"直接接受益对象，强调某事对其带来好处。","example":"Free evening classes could [[benefit]] people who work during the day.","translation":"免费的晚间课程能让白天上班的人受益。","distractors":[27,29,30]},{"id":27,"theme":2,"en":"harm","synonyms":"damage; have a negative effect on","zh":"损害","pos":"动词","context":"表示对健康、环境或其他对象造成负面影响。","example":"Plastic waste can [[harm]] sea animals.","translation":"塑料垃圾会损害海洋动物的健康。","distractors":[26,29,30]},{"id":28,"theme":2,"en":"be associated with","synonyms":"be linked to; be related to","zh":"与……有关（不等于因果）","pos":"动词短语","context":"常用于研究报道，表示两种现象存在关联。","example":"In the study, regular exercise [[was associated with]] better sleep.","translation":"这项研究发现，经常锻炼与更好的睡眠质量有关。","distractors":[22,46,79]},{"id":29,"theme":2,"en":"depend on","synonyms":"rely on; be determined by（视语境）","zh":"依赖、取决于","pos":"动词短语","context":"用于说明结果取决于的条件，或某人所依赖的对象。","example":"The cost of the trip [[depends on]] how many people join.","translation":"这次旅行的费用取决于有多少人参加。","distractors":[26,30,47]},{"id":30,"theme":2,"en":"explain","synonyms":"account for; clarify","zh":"解释、说明","pos":"动词","context":"可接原因、过程或 how 从句，表示把事情讲清楚。","example":"The guide [[explains]] how the system works.","translation":"这份指南说明了系统的运作方式。","distractors":[25,44,47]},{"id":31,"theme":2,"en":"in order to","synonyms":"so as to; with the aim of","zh":"为了","pos":"不定式结构（表目的）","context":"to 后接动词原形，说明采取某个行动的目的。","example":"She took a part-time job [[in order to]] pay for her books.","translation":"为了支付买书的费用，她做了一份兼职。","distractors":[23,34,36]},{"id":32,"theme":2,"en":"therefore","synonyms":"thus; consequently","zh":"因此","pos":"连接副词","context":"用于从前面的事实或理由引出结果或推论，可置于分句中。","example":"The last bus had already left, and we [[therefore]] decided to walk home.","translation":"末班车已经开走了，因此我们决定走路回家。","distractors":[33,36,37]},{"id":33,"theme":2,"en":"however","synonyms":"nevertheless; nonetheless","zh":"然而","pos":"连接副词","context":"常引出与前文形成转折的事实或观点。","example":"The device is useful. [[However]], it is too expensive for most students.","translation":"这个设备很实用。然而，对大多数学生来说它太贵了。","distractors":[32,36,39]},{"id":34,"theme":2,"en":"although","synonyms":"even though; despite the fact that","zh":"尽管","pos":"从属连词","context":"后接完整的让步从句，常先承认一种情况，再说明仍然成立的结论。","example":"[[Although]] the room was small, it had enough space for a desk.","translation":"尽管房间很小，还是放得下一张书桌。","distractors":[23,31,36]},{"id":35,"theme":2,"en":"in contrast","synonyms":"by contrast; on the other hand","zh":"相比之下","pos":"介词短语（作状语）","context":"承接前文，对比两个对象或两种情况的差异。","example":"City buses are crowded at rush hour. [[In contrast]], the trains usually have empty seats.","translation":"高峰时段公交车很拥挤。相比之下，火车通常还有空座。","distractors":[36,37,40]},{"id":36,"theme":2,"en":"in addition","synonyms":"moreover; furthermore","zh":"此外","pos":"介词短语（作状语）","context":"在已有的信息上补充另一项事实、理由或好处。","example":"The center offers free computer classes and, [[in addition]], provides help with job applications.","translation":"中心提供免费计算机课程，此外还为求职申请提供帮助。","distractors":[32,35,37]},{"id":37,"theme":2,"en":"for example","synonyms":"for instance; to illustrate","zh":"例如","pos":"介词短语（作状语）","context":"用具体事例说明前面的概括，常在例项前使用。","example":"Some materials, [[for example]] glass and paper, can be recycled.","translation":"有些材料可以回收，例如玻璃和纸张。","distractors":[33,36,38]},{"id":38,"theme":2,"en":"in fact","synonyms":"actually; in reality","zh":"实际上","pos":"介词短语（作状语）","context":"用来陈述实际情况，常接在需要纠正的印象之后。","example":"Many people think the path is too long, but [[in fact]] it takes only ten minutes to walk.","translation":"许多人觉得这条路太长，但实际上走完只需要十分钟。","distractors":[32,35,39]},{"id":39,"theme":2,"en":"in general","synonyms":"generally; on the whole","zh":"总体而言","pos":"介词短语（作状语）","context":"用于概括总体趋势，给个别情况留出余地。","example":"[[In general]], people read faster when the text is about a familiar topic.","translation":"总体而言，文章谈及熟悉的话题时，人们的阅读速度更快。","distractors":[35,36,38]},{"id":40,"theme":2,"en":"as a result","synonyms":"consequently; as a consequence","zh":"结果、因此","pos":"介词短语（作状语）","context":"常放在句首，承接前文所述原因并引出后果。","example":"The road was closed. [[As a result]], many people arrived late for work.","translation":"道路封闭了。因此，许多人上班迟到了。","distractors":[33,36,37]},{"id":41,"theme":3,"en":"think","synonyms":"believe; be of the opinion that","zh":"认为","pos":"动词","context":"表个人判断或看法，常后接 that 从句。","example":"Many parents [[think]] that schools should offer more outdoor activities.","translation":"许多家长认为学校应该多组织户外活动。","distractors":[44,47,50]},{"id":42,"theme":3,"en":"suggest","synonyms":"indicate; imply（表明时）","zh":"表明、暗示","pos":"动词","context":"主语常为数据、结果或迹象，表示某种情况或解释有可能成立。","example":"The results [[suggest]] that shorter breaks may improve concentration.","translation":"结果表明，较短的休息时间可能有助于集中注意力。","distractors":[44,47,66]},{"id":43,"theme":3,"en":"claim","synonyms":"assert; state","zh":"声称","pos":"动词","context":"用于引述个人或机构提出的说法，常接 that 从句。","example":"The company [[claims]] that its new buses use less fuel.","translation":"这家公司声称它的新公交车耗油量更低。","distractors":[44,47,66]},{"id":44,"theme":3,"en":"emphasize","synonyms":"stress; highlight","zh":"强调","pos":"动词","context":"用于突出值得注意的事实、观点或原则。","example":"The report [[emphasizes]] the need for safer roads near schools.","translation":"报告强调了提高学校周边道路安全性的必要性。","distractors":[25,43,47]},{"id":45,"theme":3,"en":"argue","synonyms":"contend; maintain（主张时）","zh":"主张、论证","pos":"动词","context":"在议论文本中常接 that 从句，提出并论证某种主张。","example":"Some researchers [[argue]] that flexible hours can improve workers’ health.","translation":"一些研究人员主张，灵活的工作时间可以改善员工的健康。","distractors":[7,47,66]},{"id":46,"theme":3,"en":"agree with","synonyms":"share the view of; support","zh":"赞同","pos":"动词短语","context":"接所赞同的人、观点或提议。","example":"I [[agree with]] the teachers who want to keep the library open longer.","translation":"我赞同那些希望延长图书馆开放时间的老师。","distractors":[47,48,50]},{"id":47,"theme":3,"en":"oppose","synonyms":"be against; object to","zh":"反对","pos":"动词","context":"接所反对的计划、观点或做法。","example":"Many residents [[oppose]] the plan to close the local park.","translation":"许多居民反对关闭当地公园的计划。","distractors":[46,48,50]},{"id":48,"theme":3,"en":"be concerned about","synonyms":"worry about; be anxious about","zh":"担忧","pos":"动词短语","context":"about 后接引发担忧的事物，经常见于风险、健康和社会问题的讨论。","example":"Parents [[are concerned about]] the safety of the busy road near the school.","translation":"家长担心学校附近那条繁忙道路的安全。","distractors":[46,49,50]},{"id":49,"theme":3,"en":"be satisfied with","synonyms":"be pleased with; be content with","zh":"满意","pos":"动词短语","context":"with 后接令人满意的服务、结果或体验。","example":"Most visitors [[were satisfied with]] the service at the new library.","translation":"大多数访客对新图书馆的服务感到满意。","distractors":[47,48,50]},{"id":50,"theme":3,"en":"be willing to","synonyms":"be ready to; be prepared to","zh":"愿意","pos":"动词短语","context":"to 后接动词原形，表示主语愿意采取某种行动。","example":"Several students [[are willing to]] help with the weekend event.","translation":"有几位学生愿意为周末的活动帮忙。","distractors":[46,48,49]},{"id":51,"theme":3,"en":"important","synonyms":"significant; of great importance","zh":"重要的","pos":"形容词","context":"用于描述具有重要作用或影响的事物。","example":"Good feedback plays an [[important]] role in learning a new skill.","translation":"有效的反馈在学习新技能时发挥重要作用。","distractors":[53,91,92]},{"id":52,"theme":3,"en":"necessary","synonyms":"essential; required","zh":"必要的","pos":"形容词","context":"用于描述某个目标得以实现所需的条件或行动。","example":"A quiet space is [[necessary]] for this listening test.","translation":"这场听力测试需要一个安静的场所。","distractors":[53,91,93]},{"id":53,"theme":3,"en":"possible","synonyms":"potential; feasible（可行时）","zh":"可能的、潜在的","pos":"形容词","context":"表示事情有可能发生或某种做法可行，具体含义取决于上下文。","example":"It is [[possible]] to finish the project by Friday if everyone helps.","translation":"如果大家都帮忙，这个项目有可能在周五前完成。","distractors":[51,92,93]},{"id":54,"theme":3,"en":"likely to","synonyms":"tend to; be expected to（视语境）","zh":"很可能、倾向于","pos":"形容词短语","context":"to 后接动词原形，常与 be 连用，表达较大的可能性。","example":"New students are [[likely to]] need help finding their classrooms.","translation":"新同学很可能需要有人帮他们找到教室。","distractors":[49,60,91]},{"id":55,"theme":3,"en":"rarely","synonyms":"seldom; not often","zh":"很少","pos":"副词","context":"表示某个行为或情况出现得很少，常置于实义动词前。","example":"People [[rarely]] borrow printed maps now that phones can show directions.","translation":"有了可以导航的手机，人们现在很少借阅纸质地图。","distractors":[56,57,59]},{"id":56,"theme":3,"en":"frequently","synonyms":"often; regularly（定期时）","zh":"频繁地、经常","pos":"副词","context":"说明行为反复发生或出现频率高。","example":"The website is [[frequently]] updated during the exam period.","translation":"考试期间，这个网站会频繁更新。","distractors":[55,57,58]},{"id":57,"theme":3,"en":"approximately","synonyms":"about; roughly","zh":"大约","pos":"副词","context":"放在数值前表示近似值，常搭配数量、时间或距离。","example":"The walk to the station takes [[approximately]] twenty minutes.","translation":"走到车站大约需要二十分钟。","distractors":[55,58,59]},{"id":58,"theme":3,"en":"mainly","synonyms":"mostly; primarily","zh":"主要地","pos":"副词","context":"指出主要成分、主体人群或最主要的原因。","example":"The library is used [[mainly]] by local students.","translation":"这座图书馆主要由当地学生使用。","distractors":[55,57,59]},{"id":59,"theme":3,"en":"completely","synonyms":"entirely; totally","zh":"完全地","pos":"副词","context":"强调某种状态或变化达到完全的程度。","example":"The team had to [[completely]] change its plan after the storm.","translation":"暴风雨过后，团队不得不彻底改变计划。","distractors":[55,56,57]},{"id":60,"theme":3,"en":"a growing number of","synonyms":"more and more","zh":"越来越多的","pos":"数量短语","context":"修饰复数可数名词，强调其数量呈增长趋势。","example":"[[A growing number of]] students are choosing to take online courses.","translation":"越来越多的学生选择修读网络课程。","distractors":[55,57,58]},{"id":61,"theme":4,"en":"students","synonyms":"learners; pupils（中小学生时）","zh":"学生、学习者","pos":"名词（复数）","context":"泛指在学校、学院或课程中学习的人。","example":"Many [[students]] use the library to prepare for exams.","translation":"许多学生在图书馆备考。","distractors":[62,71,78]},{"id":62,"theme":4,"en":"teachers","synonyms":"educators; instructors","zh":"教师、教育者","pos":"名词（复数）","context":"指承担课堂教学或指导工作的人员。","example":"[[Teachers]] can help children develop good reading habits.","translation":"教师可以帮助孩子培养良好的阅读习惯。","distractors":[61,72,78]},{"id":63,"theme":4,"en":"education","synonyms":"schooling; formal instruction（视语境）","zh":"教育","pos":"名词","context":"泛指教育过程、体系或获得教育的机会。","example":"Access to [[education]] can improve people’s chances of finding a job.","translation":"获得教育的机会可以提高人们找到工作的可能性。","distractors":[64,69,70]},{"id":64,"theme":4,"en":"knowledge","synonyms":"understanding; what one knows","zh":"知识、认知","pos":"名词","context":"常指关于某一领域已掌握的知识，常见搭配为 knowledge of。","example":"Volunteers need some [[knowledge]] of local history to guide visitors.","translation":"志愿者需要了解一些当地历史，才能为游客做向导。","distractors":[63,65,69]},{"id":65,"theme":4,"en":"skills","synonyms":"abilities; competencies","zh":"技能、能力","pos":"名词（复数）","context":"常用于谈论通过学习或训练掌握的实际能力。","example":"The course helps students develop practical [[skills]] for the workplace.","translation":"这门课程帮助学生培养职场所需的实用技能。","distractors":[63,64,69]},{"id":66,"theme":4,"en":"learn","synonyms":"acquire knowledge; gain an understanding","zh":"学习","pos":"动词","context":"可接某项知识或技能，也可用 learn to do 表示学会做某事。","example":"Children can [[learn]] basic science by growing plants in class.","translation":"孩子们可以通过在课堂上种植物来学习基础科学知识。","distractors":[17,30,44]},{"id":67,"theme":4,"en":"concentrate on","synonyms":"focus on; pay attention to","zh":"集中注意力","pos":"动词短语","context":"on 后接注意力集中所在的任务或对象。","example":"It is easier to [[concentrate on]] a book in a quiet room.","translation":"在安静的房间里更容易集中注意力读书。","distractors":[19,79,80]},{"id":68,"theme":4,"en":"academic performance","synonyms":"academic achievement; school results","zh":"学业表现","pos":"名词短语","context":"指学生在课程、作业或考试中体现出来的学业表现。","example":"The study examined how sleep affects students’ [[academic performance]].","translation":"这项研究考察了睡眠如何影响学生的学业表现。","distractors":[73,76,82]},{"id":69,"theme":4,"en":"motivation","synonyms":"drive; desire to achieve","zh":"动力","pos":"名词","context":"常谈学习或工作中的动力，可接 to do 说明想要完成的事。","example":"Clear goals can increase students’ [[motivation]] to study.","translation":"明确的目标可以增强学生的学习动力。","distractors":[64,70,83]},{"id":70,"theme":4,"en":"employment","synonyms":"having a job; paid work","zh":"就业","pos":"名词","context":"常指受雇状态或就业这一社会议题。","example":"The program helps young people find [[employment]] after college.","translation":"这项计划帮助年轻人在大学毕业后找到工作。","distractors":[63,69,75]},{"id":71,"theme":4,"en":"employees","synonyms":"workers; staff members","zh":"员工","pos":"名词（复数）","context":"指受雇于公司或机构并为其工作的人员。","example":"The company offers free training to all its [[employees]].","translation":"这家公司为所有员工提供免费培训。","distractors":[61,72,78]},{"id":72,"theme":4,"en":"employers","synonyms":"hiring organizations; companies（视语境）","zh":"雇主","pos":"名词（复数）","context":"指聘用员工的个人、公司或组织。","example":"Many [[employers]] look for people who can work well in a team.","translation":"许多雇主寻找善于团队合作的人。","distractors":[62,71,78]},{"id":73,"theme":4,"en":"job opportunities","synonyms":"employment prospects; chances of finding work","zh":"就业机会","pos":"名词短语","context":"指能申请或争取到的岗位或就业机会。","example":"The new research center will create more [[job opportunities]] for local graduates.","translation":"新的研究中心将为本地毕业生创造更多就业机会。","distractors":[68,74,76]},{"id":74,"theme":4,"en":"working from home","synonyms":"remote work; home-based work","zh":"居家办公","pos":"动名词短语","context":"指以家为工作地点的做法，可在句中作主语。","example":"[[Working from home]] saves many people the time they would spend commuting.","translation":"居家办公让许多人省下了通勤时间。","distractors":[68,73,76]},{"id":75,"theme":4,"en":"income","synonyms":"earnings; money earned（劳动收入时）","zh":"收入","pos":"名词","context":"指个人或家庭获得的收入，来源可由上下文说明。","example":"For some families, a small business provides a second source of [[income]].","translation":"对有些家庭来说，小生意提供了第二份收入来源。","distractors":[63,70,83]},{"id":76,"theme":4,"en":"financial difficulties","synonyms":"money problems; financial hardship","zh":"经济困难","pos":"名词短语","context":"指生活或经营中出现的经济压力和资金问题。","example":"The college offers extra support to students facing [[financial difficulties]].","translation":"学院为面临经济困难的学生提供额外支持。","distractors":[68,73,74]},{"id":77,"theme":4,"en":"people","synonyms":"individuals; members of the public（视语境）","zh":"人、人们","pos":"名词（复数）","context":"泛指人群，常与 many、some 或 most 等限定词连用。","example":"More [[people]] are choosing to cycle to work.","translation":"越来越多的人选择骑车上班。","distractors":[63,69,88]},{"id":78,"theme":4,"en":"consumers","synonyms":"customers; buyers（购买语境）","zh":"消费者","pos":"名词（复数）","context":"用于消费和市场语境，指购买或使用商品、服务的人。","example":"Many [[consumers]] compare prices online before buying a phone.","translation":"许多消费者在购买手机前会在网上比较价格。","distractors":[62,71,72]},{"id":79,"theme":4,"en":"participate in","synonyms":"take part in; engage in","zh":"参与","pos":"动词短语","context":"in 后接活动、项目或讨论，强调实际参与其中。","example":"Students can [[participate in]] a weekly discussion group.","translation":"学生可以参加每周一次的小组讨论。","distractors":[19,67,80]},{"id":80,"theme":4,"en":"communicate with","synonyms":"interact with; exchange information with","zh":"交流","pos":"动词短语","context":"with 后接交流对象，强调传递消息、想法或感受。","example":"Teachers use the app to [[communicate with]] parents.","translation":"老师使用这个应用和家长交流。","distractors":[19,67,79]},{"id":81,"theme":5,"en":"health","synonyms":"well-being（更宽泛）; physical condition（身体语境）","zh":"健康","pos":"名词","context":"泛指健康状况，也可由 physical 或 mental 指明是哪一方面。","example":"Regular walks can improve both physical and mental [[health]].","translation":"经常散步能改善身心健康。","distractors":[83,85,89]},{"id":82,"theme":5,"en":"physical activity","synonyms":"exercise; bodily movement","zh":"身体活动","pos":"名词短语","context":"包括走路、骑车、运动等需要身体活动的方式。","example":"Even a short walk adds some [[physical activity]] to your day.","translation":"即使只走一小段路，也能给一天增加一些身体活动。","distractors":[73,86,87]},{"id":83,"theme":5,"en":"stress","synonyms":"pressure; mental strain","zh":"压力","pos":"名词","context":"在健康和生活语境中，指因工作、学习等产生的心理压力。","example":"Too many deadlines can cause [[stress]] at work.","translation":"太多截止期限会造成工作压力。","distractors":[69,81,88]},{"id":84,"theme":5,"en":"relieve stress","synonyms":"reduce pressure; ease tension","zh":"缓解压力","pos":"动词短语","context":"用于描述放松活动或其他能帮助减轻压力的方法。","example":"Some students listen to music to [[relieve stress]] before exams.","translation":"有些学生在考试前听音乐来缓解压力。","distractors":[67,90,97]},{"id":85,"theme":5,"en":"disease","synonyms":"illness; medical condition（视语境）","zh":"疾病","pos":"名词","context":"指影响健康的疾病，可接名称或以 a chronic disease 等方式描述。","example":"Early treatment can slow the progress of some forms of heart [[disease]].","translation":"及早治疗可以减缓某些心脏疾病的发展。","distractors":[81,83,88]},{"id":86,"theme":5,"en":"healthy diet","synonyms":"balanced diet; nutritious diet（视语境）","zh":"健康饮食","pos":"名词短语","context":"指有益健康的饮食方式，常见于营养和疾病预防话题。","example":"A [[healthy diet]] often includes a variety of fruit and vegetables.","translation":"健康饮食通常包含多种水果和蔬菜。","distractors":[82,87,98]},{"id":87,"theme":5,"en":"lack of sleep","synonyms":"insufficient sleep; sleep deprivation","zh":"睡眠不足","pos":"名词短语","context":"指睡眠量不足，常用于解释注意力或健康问题。","example":"[[Lack of sleep]] can make it hard to stay focused in class.","translation":"睡眠不足会让人很难在课堂上保持专注。","distractors":[73,82,86]},{"id":88,"theme":5,"en":"risk","synonyms":"danger; possibility of harm","zh":"风险","pos":"名词","context":"表示发生不利结果的可能性，常见搭配为 the risk of。","example":"Wearing a helmet can reduce the [[risk]] of head injury.","translation":"佩戴头盔可以降低头部受伤的风险。","distractors":[70,81,89]},{"id":89,"theme":5,"en":"technology","synonyms":"technological tools; technical means（视语境）","zh":"技术","pos":"名词","context":"常指为解决问题而使用的技术、工具或方法。","example":"New [[technology]] is helping farmers use less water.","translation":"新技术正在帮助农民减少用水。","distractors":[81,88,96]},{"id":90,"theme":5,"en":"access information","synonyms":"obtain information; get information","zh":"获取信息","pos":"动词短语","context":"access 作动词，指能打开、查阅或获取所需信息。","example":"People can [[access information]] about local services on the city’s website.","translation":"人们可以在市政府网站上获取当地服务的信息。","distractors":[19,67,97]},{"id":91,"theme":5,"en":"efficient","synonyms":"productive; time-saving（视语境）","zh":"高效的","pos":"形容词","context":"指以较少的时间、能源或其他资源取得所需结果。","example":"The new buses are more [[efficient]] and use less fuel.","translation":"新公交车的效率更高，耗油量也更低。","distractors":[51,53,92]},{"id":92,"theme":5,"en":"time-consuming","synonyms":"take a lot of time; require much time","zh":"耗时的","pos":"形容词","context":"用于描述需要花费大量时间的任务或流程。","example":"Checking every application by hand is [[time-consuming]].","translation":"逐份人工检查申请很耗时。","distractors":[51,53,91]},{"id":93,"theme":5,"en":"convenient","synonyms":"easy to use; save time and effort（视语境）","zh":"便利的","pos":"形容词","context":"形容地点、时间或做法便于安排或使用。","example":"Online appointments make it more [[convenient]] to visit the clinic.","translation":"网上预约让人们去诊所看病更方便。","distractors":[51,52,92]},{"id":94,"theme":5,"en":"innovation","synonyms":"new ideas; introduction of new methods","zh":"创新","pos":"名词","context":"指新想法、新方法的引入，也可指具体的一项创新。","example":"A simple [[innovation]] helped the school cut its water use.","translation":"一项简单的创新帮助学校减少了用水量。","distractors":[69,75,96]},{"id":95,"theme":5,"en":"environmental protection","synonyms":"protecting the environment; conservation（视语境）","zh":"环境保护","pos":"名词短语","context":"指保护自然环境或减少环境损害的行动与政策。","example":"The group raises money for [[environmental protection]] in coastal areas.","translation":"该团体为沿海地区的环境保护筹集资金。","distractors":[73,86,98]},{"id":96,"theme":5,"en":"pollution","synonyms":"environmental contamination","zh":"污染","pos":"名词","context":"指废物、有害物质或其他有害因素造成的污染，常见于空气、水和土壤话题。","example":"Traffic is a major source of air [[pollution]] in many cities.","translation":"道路交通是许多城市空气污染的主要来源。","distractors":[75,81,94]},{"id":97,"theme":5,"en":"reduce waste","synonyms":"minimize waste; cut down on waste","zh":"减少浪费","pos":"动词短语","context":"常用于减少食物、包装、材料等方面的浪费。","example":"The school began serving smaller portions to [[reduce waste]].","translation":"为了减少浪费，学校开始供应小份饭菜。","distractors":[67,84,90]},{"id":98,"theme":5,"en":"energy consumption","synonyms":"energy use; amount of energy used","zh":"能源消耗","pos":"名词短语","context":"指一定时间内使用的能源总量，常比较不同设备或建筑的用能。","example":"Better windows can lower a building’s [[energy consumption]].","translation":"性能更好的窗户可以降低建筑物的能源消耗。","distractors":[73,86,87]},{"id":99,"theme":5,"en":"sustainable","synonyms":"environmentally sustainable; viable in the long term（视语境）","zh":"可持续的","pos":"形容词","context":"形容能够长期维持、符合节约资源或环境保护要求的做法。","example":"The city is looking for more [[sustainable]] ways to manage its water supply.","translation":"这座城市正在寻找更可持续的供水管理方式。","distractors":[51,52,92]},{"id":100,"theme":5,"en":"resources","synonyms":"available supplies; materials（视语境）","zh":"资源","pos":"名词（复数）","context":"语境可指自然资源，也可指完成任务所需的人力、材料或资金。","example":"The library shares its learning [[resources]] with nearby schools.","translation":"这家图书馆和附近的学校共享学习资源。","distractors":[63,69,88]}]}
+  </script>
+  <script>
+"use strict";
+
+const { themes, words } = JSON.parse(document.querySelector("#word-data").textContent);
+const byId = new Map(words.map(word => [word.id, word]));
+const storageKey = "cet4-reading-check-in-v1";
+const profilesPrefix = storageKey + ".profile.";
+const activeProfileKey = storageKey + ".active-profile";
+const workspace = document.querySelector("#workspace");
+const progress = document.querySelector("#progress-summary");
+const lesson = document.querySelector("#lesson");
+const profileDialog = document.querySelector("#profiles");
+const announcement = document.querySelector("#announcement");
+const navigation = [...document.querySelectorAll(".tabs [data-page]")];
+const directionNames = { "en-zh": "英译中", "zh-en": "中译英" };
+
+let storageWorking = true;
+
+function profileDataKey(id) {
+  return id === "default" ? storageKey : storageKey + ".state." + id;
+}
+
+function readProfiles() {
+  const result = new Map([["default", "我的档案"]]);
+  try {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (!key?.startsWith(profilesPrefix)) continue;
+      const name = localStorage.getItem(key);
+      if (name) result.set(key.slice(profilesPrefix.length), name);
+    }
+  } catch {
+    storageWorking = false;
+  }
+  return result;
+}
+
+function tabProfile() {
+  try {
+    const remembered = sessionStorage.getItem(activeProfileKey);
+    if (profiles.has(remembered)) return remembered;
+  } catch {
+    // The browser can still save each profile's progress when session storage is unavailable.
+  }
+  return profiles.size === 1 ? "default" : null;
+}
+
+function rememberProfile() {
+  try {
+    sessionStorage.setItem(activeProfileKey, profileId);
+  } catch {
+    // A shared browser will show the picker again on reload.
+  }
+}
+
+function readState(id) {
+  if (id) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(profileDataKey(id)));
+      if (saved?.version === 1) return saved;
+    } catch {
+      storageWorking = false;
+    }
+  }
+  return {
+    version: 1,
+    page: "study",
+    planDays: 10,
+    mode: "en-zh",
+    learned: {},
+    mistakes: {},
+    study: null,
+    review: null
+  };
+}
+
+let profiles = readProfiles();
+let profileId = tabProfile();
+let state = readState(profileId);
+let planDraft = String(state.planDays);
+let scheduleOpen = false;
+let renderedDate;
+let lessonTimer;
+let dismissedLesson;
+let openLessonKey;
+const openThemes = new Set([1]);
+
+function save() {
+  if (!profileId) return;
+  try {
+    localStorage.setItem(profileDataKey(profileId), JSON.stringify(state));
+    storageWorking = true;
+  } catch {
+    storageWorking = false;
+  }
+}
+
+function announce(message) {
+  announcement.textContent = message;
+}
+
+function escapeText(value) {
+  const node = document.createElement("span");
+  node.textContent = value;
+  return node.innerHTML.replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+function dateKey() {
+  const today = new Date();
+  return [today.getFullYear(), numberLabel(today.getMonth() + 1), numberLabel(today.getDate())].join("-");
+}
+
+function numberLabel(value) {
+  return String(value).padStart(2, "0");
+}
+
+function idRange(ids) {
+  return ids.length === 1 ? numberLabel(ids[0]) : numberLabel(ids[0]) + "–" + numberLabel(ids.at(-1));
+}
+
+function splitPlan(days) {
+  const base = Math.floor(words.length / days);
+  const extra = words.length % days;
+  let start = 0;
+  return Array.from({ length: days }, (_, index) => {
+    const size = base + Number(index < extra);
+    const ids = words.slice(start, start + size).map(word => word.id);
+    start += size;
+    return ids;
+  });
+}
+
+function currentDay() {
+  const days = splitPlan(state.planDays);
+  const next = days.findIndex(ids => ids.some(id => !state.learned[id]));
+  let index = next < 0 ? days.length - 1 : next;
+  if (next > 0 && days[next].every(id => !state.learned[id])) {
+    const previousLastId = days[next - 1].at(-1);
+    if (state.learned[previousLastId] === dateKey()) index = next - 1;
+  }
+  if (state.study?.answer) index = state.study.day;
+  const ids = days[index];
+  const completed = ids.filter(id => state.learned[id]).length;
+  return { index, ids, completed, all: Object.keys(state.learned).length };
+}
+
+function validDays(value) {
+  const days = Number(value);
+  return Number.isInteger(days) && days >= 1 && days <= words.length ? days : null;
+}
+
+function allocationCopy(days) {
+  if (!days) return "请输入 1–100 之间的整数天数";
+  const base = Math.floor(words.length / days);
+  const extra = words.length % days;
+  if (extra === 0) return "每天 " + base + " 组";
+  return "前 " + extra + " 天每天 " + (base + 1) + " 组，后 " + (days - extra) + " 天每天 " + base + " 组";
+}
+
+function scheduleRows(days) {
+  if (!days) return "";
+  return splitPlan(days).map((ids, index) =>
+    '<li class="schedule-row"><span>第 ' + (index + 1) + ' 天</span><span>编号 ' + idRange(ids) +
+    '</span><strong>' + ids.length + ' 组</strong></li>'
+  ).join("");
+}
+
+function newQuestion(id) {
+  const item = byId.get(id);
+  const options = [id, ...item.distractors];
+  for (let index = options.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [options[index], options[other]] = [options[other], options[index]];
+  }
+  return { id, options, mode: state.mode };
+}
+
+function quizForPage() {
+  if (state.page === "study" && state.study?.day === currentDay().index) {
+    return { scope: "study", session: state.study };
+  }
+  if (state.page === "review" && state.review?.question) {
+    return { scope: "review", session: state.review };
+  }
+  return null;
+}
+
+function updateActiveDirection() {
+  const active = quizForPage();
+  if (active && !active.session.answer && active.session.question.mode !== state.mode) {
+    active.session.question = newQuestion(active.session.question.id);
+  }
+}
+
+function resultKey(quiz) {
+  return quiz.scope + "-" + quiz.session.question.id + "-" + quiz.session.answer.at;
+}
+
+function optionKey(question) {
+  return question.id + "/" + question.mode + "/" + question.options.join(".");
+}
+
+function metric(label, value, total) {
+  return `
+    <div class="metric">
+      <p class="metric-title">${label}</p>
+      <p class="metric-value"><strong>${value}</strong><span class="metric-limit">/ ${total} 组</span></p>
+      <div class="progress-track" role="progressbar" aria-label="${label}进度" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${value}" aria-valuetext="${value} / ${total} 组">
+        <span class="progress-fill" style="width:${100 * value / total}%"></span>
+      </div>
+    </div>`;
+}
+
+function directionSelector(extraClass = "") {
+  return `
+    <div class="direction-row ${extraClass}">
+      <span class="direction-label">翻译方向</span>
+      <div class="direction-control" role="group" aria-label="翻译方向">
+        ${Object.entries(directionNames).map(([mode, name]) => `
+          <button type="button" data-action="mode" data-mode="${mode}" aria-pressed="${mode === state.mode}">${name}</button>
+        `).join("")}
+      </div>
+    </div>`;
+}
+
+function planPanel() {
+  const days = validDays(planDraft);
+  return `
+    <aside id="plan" class="panel plan-panel" aria-labelledby="plan-title">
+      <div class="plan-header">
+        <h2 id="plan-title" tabindex="-1">学习计划</h2>
+        <span class="plan-count">100 组</span>
+      </div>
+      <form id="plan-form">
+        <label class="plan-label" for="plan-days">计划用多少天学完？</label>
+        <div class="input-wrap">
+          <input id="plan-days" name="days" type="number" inputmode="numeric" min="1" max="100" step="1" required
+                 value="${escapeText(planDraft)}" aria-describedby="plan-allocation">
+          <span aria-hidden="true">天</span>
+        </div>
+        <div class="presets" role="group" aria-label="常用天数">
+          ${[7, 10, 20].map(value => `
+            <button type="button" data-action="preset" data-days="${value}" aria-pressed="${days === value}">${value} 天</button>
+          `).join("")}
+        </div>
+        <p id="plan-allocation" class="allocation-copy" aria-live="polite">${allocationCopy(days)}</p>
+        <button id="save-plan" type="submit" class="secondary plan-save" ${!days || days === state.planDays ? "disabled" : ""}>保存计划</button>
+        <details class="plan-schedule" ${scheduleOpen ? "open" : ""}>
+          <summary>查看每日分配</summary>
+          <ol class="schedule-list">${scheduleRows(days)}</ol>
+        </details>
+      </form>
+    </aside>`;
+}
+
+function readyPanel(day) {
+  const firstTheme = byId.get(day.ids[0]).theme;
+  const lastTheme = byId.get(day.ids.at(-1)).theme;
+  const count = lastTheme - firstTheme + 1;
+  const title = count === 1 ? themes[firstTheme - 1].title : count === 2
+    ? themes[firstTheme - 1].title + "、" + themes[lastTheme - 1].title
+    : "跨 " + count + " 个主题";
+  const index = count === 1 ? numberLabel(firstTheme) : numberLabel(firstTheme) + "–" + numberLabel(lastTheme);
+  const message = day.completed > 0 ? "继续今日练习" : "开始今日练习";
+  return `
+    <div class="topic-banner">
+      <div class="topic-content">
+        <p class="topic-index">主题 ${index}</p>
+        <h3>${escapeText(title)}</h3>
+        <p class="topic-range">编号 ${idRange(day.ids)} · 共 ${day.ids.length} 组</p>
+      </div>
+      <span class="paper-art" aria-hidden="true"></span>
+    </div>
+    <div class="ready-actions">
+      ${directionSelector()}
+      <button type="button" class="primary start-button" data-action="start-study">${message}</button>
+    </div>`;
+}
+
+function successPanel(day) {
+  const everything = day.all === words.length;
+  return `
+    <div class="complete">
+      <span class="success-stamp" aria-hidden="true">✓</span>
+      <h3 id="confirmation" tabindex="-1">打卡成功</h3>
+      <p>已完成第 ${day.index + 1} 天的 ${day.ids.length} 组词汇。</p>
+      <p class="completion-details">${everything ? "100 组词汇已全部学完。" : "下一批词汇将在新的学习日开放。"}</p>
+      <button type="button" class="secondary" data-action="page" data-page="mistakes">查看错题集</button>
+    </div>`;
+}
+
+function resultMessage(correct) {
+  return correct ? "✓ 回答正确" : "✗ 回答错误";
+}
+
+function renderQuestion(quiz, position, length) {
+  const { question, answer } = quiz.session;
+  const item = byId.get(question.id);
+  const theme = themes[item.theme - 1];
+  const intoChinese = question.mode === "en-zh";
+  const isCorrect = answer?.picked === question.id;
+  return `
+    ${directionSelector("exercise-tools")}
+    <div class="question-meta">
+      <span><strong>${numberLabel(item.id)}</strong> · ${escapeText(theme.title)}</span>
+      <span>第 ${position} / ${length} 题</span>
+    </div>
+    <h3 id="question-word" class="question-word ${intoChinese ? "" : "chinese"}" lang="${intoChinese ? "en" : "zh-CN"}" tabindex="-1">${escapeText(intoChinese ? item.en : item.zh)}</h3>
+    <p class="question-instruction" id="question-instruction">${intoChinese ? "选择正确的中文释义" : "选择正确的英文表达"}</p>
+    <div class="answers" role="group" aria-labelledby="question-instruction">
+      ${question.options.map((id, index) => {
+        const option = byId.get(id);
+        const picked = answer?.picked === id;
+        const right = Boolean(answer && id === question.id);
+        const wrong = picked && !right;
+        const status = right ? "正确选项" : wrong ? "所选错误选项" : "";
+        return `
+          <button type="button" class="option${right ? " is-right" : ""}${wrong ? " is-wrong" : ""}${picked ? " is-picked" : ""}" data-action="answer" data-id="${id}" data-question="${optionKey(question)}" ${answer ? "disabled" : ""}>
+            <span class="option-letter">${"ABCD"[index]}</span>
+            <span class="option-text" lang="${intoChinese ? "zh-CN" : "en"}">${escapeText(intoChinese ? option.zh : option.en)}</span>
+            <span class="option-indicator" aria-hidden="true">${right ? "✓" : wrong ? "✗" : ""}</span>
+            ${status ? '<span class="sr-only">' + status + '</span>' : ""}
+          </button>`;
+      }).join("")}
+    </div>
+    <div class="feedback${answer ? " has-feedback" : ""}">
+      ${answer ? `
+        <p class="feedback-message ${isCorrect ? "correct" : "incorrect"}">${resultMessage(isCorrect)}</p>
+        <button type="button" class="text-button" data-action="show-result">查看学习卡</button>
+      ` : ""}
+    </div>`;
+}
+
+function renderStudy(day) {
+  const active = quizForPage();
+  let content;
+  if (active) {
+    const position = day.ids.indexOf(active.session.question.id) + 1;
+    content = renderQuestion(active, position, day.ids.length);
+  } else {
+    content = day.completed === day.ids.length ? successPanel(day) : readyPanel(day);
+  }
+  return `
+    <div class="study-layout">
+      <section class="panel study-panel" aria-labelledby="section-title">
+        <div class="panel-header">
+          <h2 id="section-title" tabindex="-1">今日练习</h2>
+          <button class="day-badge" type="button" data-action="focus-plan" aria-label="第 ${day.index + 1} 天，共 ${state.planDays} 天，调整学习计划">第 ${day.index + 1} 天 / 共 ${state.planDays} 天</button>
+        </div>
+        ${content}
+      </section>
+      ${planPanel()}
+    </div>`;
+}
+
+function renderMistakes() {
+  const entries = Object.entries(state.mistakes).sort((a, b) => Number(a[0]) - Number(b[0]));
+  const mastered = entries.filter(([, mistake]) => mistake.mastered).length;
+  const remaining = entries.length - mastered;
+  const active = state.review?.question;
+  return `
+    <section class="panel wide-panel" aria-labelledby="section-title">
+      <div class="panel-header">
+        <h2 id="section-title" tabindex="-1">错题集</h2>
+        <span class="quiet-tag">共 ${entries.length} 组</span>
+      </div>
+      ${entries.length ? `
+        <div class="mistake-summary">
+          <p>待巩固 <strong>${remaining}</strong> 组 <span aria-hidden="true">·</span> 已巩固 <strong>${mastered}</strong> 组</p>
+          <button type="button" class="primary" data-action="${active ? "resume-review" : "start-review"}">
+            ${active ? "继续错题练习" : remaining ? "练习待巩固词组" : "重练全部错题"}
+          </button>
+        </div>
+        <ul class="mistake-list">
+          ${entries.map(([id, mistake]) => {
+            const item = byId.get(Number(id));
+            return `
+              <li class="mistake-row">
+                <span class="word-index">${numberLabel(id)}</span>
+                <div class="mistake-main"><strong lang="en">${escapeText(item.en)}</strong><p>${escapeText(item.zh)}</p></div>
+                <div class="mistake-status">
+                  <span class="status-tag ${mistake.mastered ? "mastered" : ""}">${mistake.mastered ? "已巩固" : "待巩固"}</span>
+                  <span class="mistake-count">错 ${mistake.count} 次</span>
+                </div>
+                <button type="button" class="quiet-button" data-action="start-review" data-id="${id}" aria-label="重练 ${escapeText(item.en)}">重练</button>
+              </li>`;
+          }).join("")}
+        </ul>
+      ` : `
+        <div class="empty">
+          <h3>还没有错题</h3>
+          <p>练习中答错的词组会出现在这里。</p>
+          <button type="button" class="secondary" data-action="page" data-page="study">返回今日练习</button>
+        </div>`}
+    </section>`;
+}
+
+function renderReview() {
+  const review = state.review;
+  return `
+    <section class="panel study-panel" aria-labelledby="section-title">
+      <div class="panel-header">
+        <h2 id="section-title" tabindex="-1">错题重练</h2>
+        <span class="quiet-tag">本轮 ${review.ids.length} 组</span>
+      </div>
+      ${review.question ? `
+        ${renderQuestion({ scope: "review", session: review }, review.index + 1, review.ids.length)}
+        <button type="button" class="text-button review-back" data-action="page" data-page="mistakes">返回错题集</button>
+      ` : `
+        <div class="complete">
+          <span class="success-stamp" aria-hidden="true">✓</span>
+          <h3 id="confirmation" tabindex="-1">本轮复习完成</h3>
+          <p>复习了 ${review.ids.length} 组词汇，答对 ${review.correct} 组。</p>
+          <button type="button" class="primary" data-action="page" data-page="mistakes">返回错题集</button>
+        </div>`}
+    </section>`;
+}
+
+function renderLibrary() {
+  return `
+    <section class="panel wide-panel" aria-labelledby="section-title">
+      <div class="panel-header">
+        <h2 id="section-title" tabindex="-1">讲义词库</h2>
+        <span class="quiet-tag">5 个主题 · 100 组</span>
+      </div>
+      <div class="theme-list">
+        ${themes.map(theme => {
+          const entries = words.filter(word => word.theme === theme.id);
+          const count = entries.filter(word => state.learned[word.id]).length;
+          return `
+            <details class="theme" data-theme="${theme.id}" ${openThemes.has(theme.id) ? "open" : ""}>
+              <summary>
+                <span class="theme-number">${numberLabel(theme.id)}</span>
+                <span class="theme-name">${escapeText(theme.title)}</span>
+                <span class="theme-progress" aria-label="已学 ${count} / ${entries.length} 组">${count} / ${entries.length} 组</span>
+              </summary>
+              <p class="theme-note">${escapeText(theme.note)}</p>
+              <div class="word-grid word-table-head" aria-hidden="true"><span>编号</span><span>原文表达</span><span>同义替换</span><span>中文释义</span></div>
+              ${entries.map(item => `
+                <button type="button" class="word-grid word-row" data-action="open-word" data-id="${item.id}" aria-label="${numberLabel(item.id)} ${escapeText(item.en)}，查看学习卡">
+                  <span class="word-index">${numberLabel(item.id)}</span>
+                  <strong class="word-en" lang="en">${escapeText(item.en)}</strong>
+                  <span class="word-syn">${escapeText(item.synonyms.split("; ").join(" · "))}</span>
+                  <span class="word-zh">${escapeText(item.zh)}</span>
+                </button>`).join("")}
+            </details>`;
+        }).join("")}
+      </div>
+      <p class="library-footnote">近义表达须结合语境，不可机械互换。</p>
+    </section>`;
+}
+
+function render(focusSelector) {
+  clearTimeout(lessonTimer);
+  renderedDate = dateKey();
+  const day = currentDay();
+  progress.innerHTML = metric("今日", day.completed, day.ids.length) + metric("累计", day.all, words.length);
+  document.querySelector("#profile-name").textContent = profiles.get(profileId) || "选择档案";
+  const currentTab = state.page === "review" ? "mistakes" : state.page;
+  for (const tab of navigation) {
+    if (tab.dataset.page === currentTab) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+  const due = Object.values(state.mistakes).filter(mistake => !mistake.mastered).length;
+  const badge = document.querySelector("#mistake-badge");
+  badge.hidden = !due;
+  badge.textContent = due;
+  badge.setAttribute("aria-label", "待巩固 " + due + " 组");
+  document.querySelector("#storage-warning").hidden = storageWorking;
+
+  if (state.page === "library") workspace.innerHTML = renderLibrary();
+  else if (state.page === "mistakes") workspace.innerHTML = renderMistakes();
+  else if (state.page === "review" && state.review) workspace.innerHTML = renderReview();
+  else workspace.innerHTML = renderStudy(day);
+
+  if (focusSelector) workspace.querySelector(focusSelector)?.focus();
+  scheduleLesson();
+}
+
+function syncPlanPreview() {
+  const days = validDays(planDraft);
+  document.querySelector("#plan-allocation").textContent = allocationCopy(days);
+  document.querySelector("#save-plan").disabled = !days || days === state.planDays;
+  document.querySelector(".schedule-list").innerHTML = scheduleRows(days);
+  for (const preset of document.querySelectorAll(".presets button")) {
+    preset.setAttribute("aria-pressed", Number(preset.dataset.days) === days);
+  }
+}
+
+function applyPlan(days) {
+  if (days === state.planDays) return;
+  state.planDays = days;
+  planDraft = String(days);
+  if (state.study?.answer) {
+    state.study.day = splitPlan(days).findIndex(ids => ids.includes(state.study.question.id));
+  } else {
+    state.study = null;
+  }
+}
+
+function startStudy() {
+  const days = validDays(planDraft);
+  if (!days) {
+    const input = document.querySelector("#plan-days");
+    input.focus();
+    input.reportValidity();
+    return;
+  }
+  applyPlan(days);
+  const day = currentDay();
+  const id = day.ids.find(wordId => !state.learned[wordId]);
+  if (id) state.study = { day: day.index, question: newQuestion(id), answer: null };
+  save();
+  render(id ? "#question-word" : "#confirmation");
+}
+
+function movePage(page) {
+  state.page = page;
+  dismissedLesson = null;
+  updateActiveDirection();
+  save();
+  render("#section-title");
+}
+
+function switchMode(mode) {
+  if (state.mode === mode) return;
+  state.mode = mode;
+  updateActiveDirection();
+  save();
+  render('[data-mode="' + mode + '"]');
+  if (quizForPage()?.session.answer) announce("下一题使用" + directionNames[mode]);
+}
+
+function recordAnswer(id, key) {
+  const quiz = quizForPage();
+  if (!quiz || quiz.session.answer) return;
+  const { question } = quiz.session;
+  if (key !== optionKey(question) || !question.options.includes(id)) return;
+  const correct = id === question.id;
+
+  quiz.session.answer = { picked: id, at: Date.now() };
+  if (quiz.scope === "study") state.learned[question.id] ??= dateKey();
+
+  if (!correct) {
+    const prior = state.mistakes[question.id];
+    state.mistakes[question.id] = { count: (prior?.count ?? 0) + 1, mastered: false };
+  } else if (quiz.scope === "review") {
+    state.mistakes[question.id].mastered = true;
+    quiz.session.correct += 1;
+  }
+  save();
+  render();
+  requestAnimationFrame(() => {
+    workspace.querySelector(".feedback.has-feedback")?.scrollIntoView({ block: "nearest" });
+  });
+  const item = byId.get(question.id);
+  const correctText = question.mode === "en-zh" ? item.zh : item.en;
+  announce(correct ? resultMessage(true) : resultMessage(false) + "，正确选项为 " + correctText + "。已加入错题集。");
+}
+
+function startReview(id) {
+  const all = Object.keys(state.mistakes).map(Number);
+  const due = all.filter(wordId => !state.mistakes[wordId].mastered);
+  const ids = id ? [id] : due.length ? due : all;
+  if (!ids.length) return;
+  state.review = { ids, index: 0, correct: 0, question: newQuestion(ids[0]), answer: null };
+  movePage("review");
+  workspace.querySelector("#question-word")?.focus();
+}
+
+function scheduleLesson() {
+  const quiz = quizForPage();
+  if (!quiz?.session.answer || lesson.open || profileDialog.open) return;
+  const key = resultKey(quiz);
+  if (dismissedLesson === key) return;
+  const correct = quiz.session.answer.picked === quiz.session.question.id;
+  const delay = correct ? 1050 : 1350;
+  const elapsed = Math.max(0, Date.now() - quiz.session.answer.at);
+  lessonTimer = setTimeout(() => {
+    const visible = quizForPage();
+    if (visible?.session.answer && resultKey(visible) === key && !lesson.open) {
+      showLesson(byId.get(visible.session.question.id), visible);
+    }
+  }, Math.max(0, delay - elapsed));
+}
+
+function showLesson(item, quiz) {
+  if (lesson.open) return;
+  clearTimeout(lessonTimer);
+  openLessonKey = quiz ? resultKey(quiz) : null;
+  const theme = themes[item.theme - 1];
+  const correct = quiz?.session.answer.picked === item.id;
+  let button = "关闭";
+  if (quiz?.scope === "study") {
+    const day = currentDay();
+    button = day.completed === day.ids.length ? "完成今日练习" : "下一题";
+  } else if (quiz?.scope === "review") {
+    button = quiz.session.index + 1 === quiz.session.ids.length ? "完成本轮复习" : "下一题";
+  }
+  const [before, match, after] = item.example.split(/\[\[|\]\]/);
+  lesson.innerHTML = `
+    <div class="lesson-head">
+      <span class="lesson-titlebar">学习卡</span>
+      ${quiz ? '<span class="feedback-message ' + (correct ? "correct" : "incorrect") + '">' + resultMessage(correct) + '</span>' : ""}
+      <button type="button" class="close-button" data-action="close-lesson" aria-label="关闭学习卡">×</button>
+    </div>
+    <div class="lesson-scroll">
+      <p class="lesson-meta">编号 ${numberLabel(item.id)} · ${escapeText(theme.title)}</p>
+      <div class="lesson-original">
+        <h2 id="lesson-title" lang="en" tabindex="-1">${escapeText(item.en)}</h2>
+        <span class="pos-tag">${escapeText(item.pos)}</span>
+      </div>
+      <p class="lesson-meaning">${escapeText(item.zh)}</p>
+      <dl class="mapping">
+        <dt>同义替换</dt>
+        <dd><ul class="synonym-list">${item.synonyms.split("; ").map(synonym => "<li>" + escapeText(synonym) + "</li>").join("")}</ul></dd>
+      </dl>
+      <section class="lesson-block">
+        <h3>适用语境</h3>
+        <p class="lesson-context">${escapeText(item.context)}</p>
+      </section>
+      <section class="lesson-block">
+        <h3>双语例句</h3>
+        <p class="example-en" lang="en">${escapeText(before)}<mark>${escapeText(match)}</mark>${escapeText(after)}</p>
+        <p class="example-zh">${escapeText(item.translation)}</p>
+      </section>
+      <details class="handout-note">
+        <summary>讲义提示</summary>
+        <p>${escapeText(theme.note)}</p>
+      </details>
+    </div>
+    <div class="lesson-foot">
+      <p>${quiz && !correct ? "已记入错题集" : ""}</p>
+      <button type="button" class="primary" data-action="${quiz ? "next" : "close-lesson"}">${button}</button>
+    </div>`;
+  document.body.classList.add("has-dialog");
+  lesson.showModal();
+  lesson.querySelector("#lesson-title").focus({ preventScroll: true });
+  lesson.querySelector(".lesson-scroll").scrollTop = 0;
+}
+
+function closeLesson(dismiss) {
+  if (!lesson.open) return;
+  if (dismiss) dismissedLesson = openLessonKey;
+  lesson.close();
+  document.body.classList.remove("has-dialog");
+  openLessonKey = null;
+  if (dismiss && dismissedLesson) workspace.querySelector('[data-action="show-result"]')?.focus();
+}
+
+function nextQuestion() {
+  const quiz = quizForPage();
+  if (!quiz?.session.answer || resultKey(quiz) !== openLessonKey) return;
+  closeLesson(false);
+  dismissedLesson = null;
+
+  if (quiz.scope === "study") {
+    const day = currentDay();
+    const id = day.ids.find(wordId => !state.learned[wordId]);
+    state.study = id ? { day: day.index, question: newQuestion(id), answer: null } : null;
+  } else {
+    const review = quiz.session;
+    review.index += 1;
+    const id = review.ids[review.index];
+    review.question = id ? newQuestion(id) : null;
+    review.answer = null;
+  }
+  save();
+  const hasQuestion = Boolean(quizForPage());
+  render(hasQuestion ? "#question-word" : null);
+  if (!hasQuestion) workspace.querySelector("#confirmation, .start-button")?.focus();
+  if (!hasQuestion && state.page === "study" && workspace.querySelector("#confirmation")) announce("打卡成功");
+}
+
+function focusPlan() {
+  const input = document.querySelector("#plan-days");
+  if (!input) return;
+  document.querySelector("#plan").scrollIntoView({ block: "nearest" });
+  input.focus({ preventScroll: true });
+}
+
+function showProfilePicker() {
+  if (profileDialog.open) return;
+  clearTimeout(lessonTimer);
+  profileDialog.innerHTML = `
+    <div class="lesson-head">
+      <h2 id="profiles-title" tabindex="-1">选择学习档案</h2>
+      ${profileId ? '<button type="button" class="close-button" data-action="close-profiles" aria-label="关闭档案选择">×</button>' : ""}
+    </div>
+    <div class="profile-dialog-body">
+      <p class="profile-help">共用浏览器时，请选用自己的档案。每个档案的计划、进度与错题独立保存。</p>
+      <div class="profile-list" role="group" aria-label="此浏览器的学习档案">
+        ${[...profiles].map(([id, name]) => `
+          <button type="button" class="profile-entry" data-action="select-profile" data-profile="${escapeText(id)}" ${profileId === id ? 'aria-current="true"' : ""}>
+            <strong>${escapeText(name)}</strong>${profileId === id ? '<span>正在使用</span>' : ""}
+          </button>
+        `).join("")}
+      </div>
+      <form id="profile-form" class="profile-form">
+        <label for="profile-input">新建档案的昵称</label>
+        <div class="profile-form-controls">
+          <input id="profile-input" name="name" type="text" maxlength="20" required autocomplete="off" placeholder="例如 小林">
+          <button type="submit" class="primary">新建档案</button>
+        </div>
+        <p class="profile-error" id="profile-error" role="alert" hidden></p>
+      </form>
+    </div>`;
+  document.body.classList.add("has-dialog");
+  profileDialog.showModal();
+  profileDialog.querySelector("h2").focus({ preventScroll: true });
+}
+
+function closeProfilePicker() {
+  if (!profileId || !profileDialog.open) return;
+  profileDialog.close();
+  document.body.classList.remove("has-dialog");
+  scheduleLesson();
+}
+
+function selectProfile(id) {
+  if (!profiles.has(id)) return;
+  profileId = id;
+  rememberProfile();
+  closeProfilePicker();
+  state = readState(profileId);
+  planDraft = String(state.planDays);
+  scheduleOpen = false;
+  dismissedLesson = null;
+  updateActiveDirection();
+  render("#section-title");
+  announce("已进入 " + profiles.get(profileId) + " 的学习档案");
+}
+
+profileDialog.addEventListener("submit", event => {
+  if (event.target.id !== "profile-form") return;
+  event.preventDefault();
+  const input = profileDialog.querySelector("#profile-input");
+  const name = input.value.trim();
+  const normalized = name.normalize("NFKC").toLowerCase();
+  const matching = [...profiles.values()].some(label => label.normalize("NFKC").toLowerCase() === normalized);
+  if (!name || matching) {
+    const error = profileDialog.querySelector("#profile-error");
+    error.hidden = false;
+    error.textContent = matching ? "这个昵称已有档案，请选择它或换一个昵称。" : "请输入昵称。";
+    input.focus();
+    return;
+  }
+  const id = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
+  profiles.set(id, name);
+  try {
+    localStorage.setItem(profilesPrefix + id, name);
+  } catch {
+    storageWorking = false;
+  }
+  selectProfile(id);
+});
+
+profileDialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeProfilePicker();
+});
+
+document.addEventListener("click", event => {
+  const control = event.target.closest("[data-action]");
+  if (!control || control.disabled) return;
+  const { action, page, days, mode, id, question } = control.dataset;
+  switch (action) {
+    case "open-profiles":
+      showProfilePicker();
+      break;
+    case "close-profiles":
+      closeProfilePicker();
+      break;
+    case "select-profile":
+      selectProfile(control.dataset.profile);
+      break;
+    case "page":
+      event.preventDefault();
+      movePage(page);
+      break;
+    case "focus-plan":
+      focusPlan();
+      break;
+    case "preset":
+      planDraft = days;
+      document.querySelector("#plan-days").value = planDraft;
+      syncPlanPreview();
+      break;
+    case "start-study":
+      startStudy();
+      break;
+    case "mode":
+      switchMode(mode);
+      break;
+    case "answer":
+      recordAnswer(Number(id), question);
+      break;
+    case "show-result": {
+      const quiz = quizForPage();
+      if (quiz?.session.answer) showLesson(byId.get(quiz.session.question.id), quiz);
+      break;
+    }
+    case "start-review":
+      startReview(id ? Number(id) : null);
+      break;
+    case "resume-review":
+      movePage("review");
+      break;
+    case "open-word":
+      showLesson(byId.get(Number(id)));
+      break;
+    case "close-lesson":
+      closeLesson(true);
+      break;
+    case "next":
+      nextQuestion();
+      break;
+  }
+});
+
+workspace.addEventListener("input", event => {
+  if (event.target.id !== "plan-days") return;
+  planDraft = event.target.value;
+  syncPlanPreview();
+});
+
+workspace.addEventListener("submit", event => {
+  if (event.target.id !== "plan-form") return;
+  event.preventDefault();
+  const days = validDays(planDraft);
+  if (!days) return;
+  applyPlan(days);
+  save();
+  render("#plan-title");
+  announce("已保存 " + days + " 天的学习计划。" + allocationCopy(days));
+});
+
+workspace.addEventListener("toggle", event => {
+  const details = event.target;
+  if (!details.isConnected) return;
+  if (details.classList.contains("plan-schedule")) scheduleOpen = details.open;
+  if (details.dataset.theme) {
+    const id = Number(details.dataset.theme);
+    if (details.open) openThemes.add(id);
+    else openThemes.delete(id);
+  }
+}, true);
+
+lesson.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeLesson(true);
+});
+
+window.addEventListener("storage", event => {
+  if (event.key?.startsWith(profilesPrefix)) {
+    profiles = readProfiles();
+    return;
+  }
+  if (!profileId || event.key !== profileDataKey(profileId) || !event.newValue) return;
+  const priorDays = state.planDays;
+  state = readState(profileId);
+  if (priorDays !== state.planDays) planDraft = String(state.planDays);
+  closeLesson(false);
+  render();
+});
+
+function refreshDay() {
+  if (!lesson.open && !profileDialog.open && dateKey() !== renderedDate) render();
+}
+
+document.addEventListener("visibilitychange", refreshDay);
+window.addEventListener("focus", refreshDay);
+setInterval(refreshDay, 60000);
+document.querySelector("#offline-link").hidden = location.protocol === "file:";
+if (profileId) rememberProfile();
+updateActiveDirection();
+render();
+if (!profileId) showProfilePicker();
+
+  </script>
+</body>
+</html>
