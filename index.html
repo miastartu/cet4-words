@@ -598,6 +598,7 @@ h1, h2, h3, p { margin: 0; }
   margin-top: 26px;
   border-top: 1px solid var(--line-strong);
   font-size: 12px;
+  line-height: 1.6;
 }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .footer a { font-weight: 700; text-underline-offset: 3px; }
@@ -865,7 +866,7 @@ h1, h2, h3, p { margin: 0; }
   </main>
 
   <footer class="frame footer">
-    <span>词库来源 ·《四级阅读常见同义替换 100 组》</span>
+    <span>词库来源：第九片海 | 定制网页/英语答疑请加微信：<b style="color:var(--red-deep); font-size: 13px;">Wzj15317246139</b></span>
     <div class="footer-links">
       <span>各档案的学习记录保存在当前浏览器</span>
       <a id="offline-link" href="./index.html" download="CET4-阅读词汇打卡.html">下载离线版</a>
@@ -1759,5 +1760,12 @@ render();
 if (!profileId) showProfilePicker();
 
   </script>
-</body>
+<script>
+  // 禁用右键
+  document.oncontextmenu = function() { return false; };
+  // 禁用 F12 开发者工具
+  document.onkeydown = function(e) {
+    if (e.key === 'F12' || e.keyCode === 123) { return false; }
+  };
+</script></body>
 </html>
