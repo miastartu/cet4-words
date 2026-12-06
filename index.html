@@ -9,7 +9,7 @@
   <title>四级阅读词汇打卡</title>
   <style>
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --paper: #f5f0e5;
   --card: #fffdf8;
   --ink: #242424;
@@ -588,20 +588,151 @@ h1, h2, h3, p { margin: 0; }
 .word-zh { color: var(--ink); font-size: 13px; }
 .library-footnote { margin-top: 14px; color: var(--muted); font-size: 12px; }
 
+/* 页脚样式优化 */
 .footer {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
   color: var(--muted);
-  padding: 14px 0 18px;
+  padding: 24px 0 40px;
   margin-top: 26px;
   border-top: 1px solid var(--line-strong);
   font-size: 12px;
   line-height: 1.6;
 }
-.footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
 .footer a { font-weight: 700; text-underline-offset: 3px; }
+
+/* Buy me a coffee 按钮 */
+.coffee-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.coffee-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  border-color: var(--red);
+  color: var(--red-deep);
+}
+.coffee-btn:active { transform: translateY(0); }
+
+/* 赞赏弹窗 */
+.coffee-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.coffee-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.coffee-card {
+  position: relative;
+  width: 90%;
+  max-width: 320px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.coffee-modal.is-open .coffee-card {
+  transform: translateY(0) scale(1);
+}
+.coffee-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: #f0f0f0;
+  border-radius: 50%;
+  color: #888;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background 0.2s;
+}
+.coffee-close:hover { background: #e0e0e0; color: #333; }
+.coffee-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f5f0e5;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin-bottom: 12px;
+}
+.coffee-card h3 {
+  font-size: 18px;
+  font-weight: 750;
+  color: #242424;
+  margin-bottom: 6px;
+}
+.coffee-card p {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.coffee-qr {
+  width: 200px;
+  height: 200px;
+  object-fit: contain; /* 确保二维码不扭曲 */
+  border-radius: 12px;
+  background: #f9f9f9;
+  padding: 8px;
+  margin-bottom: 16px;
+  /* 防止二维码被滤镜破坏，保留原图对比度 */
+}
+.coffee-tip-text {
+  font-size: 12px;
+  color: var(--red-deep);
+  font-weight: 600;
+  background: var(--red-light);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .coffee-card { background: #2a2a2a; }
+  .coffee-card h3 { color: #f5f0e5; }
+  .coffee-card p { color: #aaa; }
+  .coffee-close { background: #444; color: #ccc; }
+  .coffee-close:hover { background: #555; color: #fff; }
+  .coffee-avatar { border-color: #444; }
+  .coffee-qr { background: #fff; } /* 二维码背景保持白色，确保能被扫描 */
+}
+
 .sr-only {
   width: 1px;
   height: 1px;
@@ -865,22 +996,36 @@ h1, h2, h3, p { margin: 0; }
     <noscript><p class="panel noscript">请在浏览器中启用 JavaScript 以开始练习。</p></noscript>
   </main>
 
-  <footer class="frame footer" style="flex-direction: column; align-items: center; text-align: center; gap: 15px; padding-bottom: 40px;">
+  <footer class="frame footer">
     <div>
       <span>词库来源：第九片海 | 定制网页/英语答疑请加微信：<b style="color:var(--red-deep); font-size: 13px;">Wzj15317246139</b></span>
     </div>
     
-    <!-- 赞赏码区域 -->
-    <div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center;">
-      <img src="./coffee.png" alt="赞赏码" style="width: 120px; height: 120px; border-radius: 10px; border: 1px solid #e4d9cb; margin-bottom: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-      <span style="font-size: 12px; color: #6c6055;">如果这个网页帮到了你，欢迎请我喝杯咖啡 ☕</span>
-    </div>
+    <button id="buy-coffee-btn" class="coffee-btn">
+      <span>☕</span> 请我喝杯咖啡
+    </button>
 
-    <div style="display: flex; gap: 14px; margin-top: 5px; font-size: 12px;">
+    <div class="footer-links">
       <span>各档案的学习记录保存在当前浏览器</span>
       <a id="offline-link" href="./index.html" download="CET4-阅读词汇打卡.html">下载离线版</a>
     </div>
   </footer>
+
+  <!-- 赞赏弹窗 Modal -->
+  <div id="coffee-modal" class="coffee-modal">
+    <div class="coffee-card">
+      <button class="coffee-close" id="coffee-close-btn">×</button>
+      <!-- 如果这里想换成你的专属头像，直接改 src 链接即可 -->
+      <img src="https://api.dicebear.com/7.x/bear/svg?seed=Felix" alt="Avatar" class="coffee-avatar">
+      <h3>Buy me a coffee</h3>
+      <p>如果这个网页帮你省下了宝贵的时间<br>欢迎请我喝杯咖啡，支持我持续迭代</p>
+      
+      <!-- 注意：这里确保 src 指向你的二维码图片 -->
+      <img src="./coffee.png" alt="赞赏码" class="coffee-qr">
+      
+      <span class="coffee-tip-text" id="coffee-tip">微信扫码打赏</span>
+    </div>
+  </div>
 
   <div class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></div>
   <dialog id="lesson" aria-labelledby="lesson-title"></dialog>
@@ -1776,5 +1921,38 @@ if (!profileId) showProfilePicker();
   document.onkeydown = function(e) {
     if (e.key === 'F12' || e.keyCode === 123) { return false; }
   };
-</script></body>
+
+  // --- 赞赏弹窗逻辑 ---
+  const coffeeBtn = document.getElementById('buy-coffee-btn');
+  const coffeeModal = document.getElementById('coffee-modal');
+  const coffeeClose = document.getElementById('coffee-close-btn');
+  const coffeeTip = document.getElementById('coffee-tip');
+
+  // 自动检测微信浏览器
+  const isWeChat = /micromessenger/i.test(navigator.userAgent);
+  if (isWeChat) {
+    coffeeTip.textContent = '长按识别二维码，请我喝杯咖啡 ☕';
+  } else {
+    coffeeTip.textContent = '微信扫码请我喝杯咖啡 ☕';
+  }
+
+  function openCoffeeModal() {
+    coffeeModal.classList.add('is-open');
+  }
+
+  function closeCoffeeModal() {
+    coffeeModal.classList.remove('is-open');
+  }
+
+  coffeeBtn.addEventListener('click', openCoffeeModal);
+  coffeeClose.addEventListener('click', closeCoffeeModal);
+  
+  // 点击遮罩层关闭
+  coffeeModal.addEventListener('click', (e) => {
+    if (e.target === coffeeModal) {
+      closeCoffeeModal();
+    }
+  });
+</script>
+</body>
 </html>
